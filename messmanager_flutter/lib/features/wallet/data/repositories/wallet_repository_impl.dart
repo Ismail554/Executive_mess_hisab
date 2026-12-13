@@ -29,9 +29,8 @@ class WalletRepositoryImpl implements WalletRepository {
       if (uid == null) return const Result.empty();
       final snap = await FirebaseFirestore.instance
           .collection(FirestorePaths.submissionsCol(messId, cycleId))
-          .where('uid', isEqualTo: uid)
           .orderBy('submittedAtUtc', descending: true)
-          .limit(30)
+          .limit(60)
           .get();
       if (snap.docs.isEmpty) return const Result.empty();
       return Result.success(

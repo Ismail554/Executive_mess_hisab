@@ -41,7 +41,7 @@ final class ManagerNotifierProvider
   }
 }
 
-String _$managerNotifierHash() => r'26f06df27b6ad60f4390453f1b4f60f38c156b1b';
+String _$managerNotifierHash() => r'7f7f3729ae2bc7a76337ab3b9e8ef465503d0513';
 
 abstract class _$ManagerNotifier extends $Notifier<ManagerState> {
   ManagerState build();

@@ -41,7 +41,7 @@ final class MealsNotifierProvider
   }
 }
 
-String _$mealsNotifierHash() => r'e4faffd1a778505e4cfaf0594403d76a6baa56df';
+String _$mealsNotifierHash() => r'70dd7dc75b361cbccae425bc1c77f317180fa71e';
 
 abstract class _$MealsNotifier extends $Notifier<MealsState> {
   MealsState build();

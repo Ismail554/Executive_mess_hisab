@@ -176,9 +176,7 @@ service cloud.firestore {
         }
 
         match /submissions/{submissionId} {
-          allow read: if isSuperAdmin() || (isActiveMember(messId) && (
-            resource.data.uid == request.auth.uid || isOperational(messId)
-          ));
+          allow read: if isActiveMember(messId) || isSuperAdmin();
           allow write: if false;
         }
 

@@ -60,7 +60,7 @@ export const submitDepositTopup = onCall(async (request) => {
   const data = parsed.data;
 
   return runIdempotent(db(), data.messId, 'submitDepositTopup', uid, data.idempotencyKey, data, async (tx) => {
-    await requireActiveMember(tx, db(), data.messId, uid);
+    const member = await requireActiveMember(tx, db(), data.messId, uid);
     const [cycleSnap, summaryState] = await Promise.all([
       tx.get(db().doc(`messes/${data.messId}/billingCycles/${data.cycleId}`)),
       readCycleSummaryState(tx, db(), data.messId, data.cycleId),
@@ -75,6 +75,7 @@ export const submitDepositTopup = onCall(async (request) => {
       messId: data.messId,
       cycleId: data.cycleId,
       uid,
+      memberName: member.displayName,
       type: 'depositTopup',
       fundType: 'meal',
       status: 'pending',
@@ -100,7 +101,7 @@ export const submitHousingPayment = onCall(async (request) => {
   const data = parsed.data;
 
   return runIdempotent(db(), data.messId, 'submitHousingPayment', uid, data.idempotencyKey, data, async (tx) => {
-    await requireActiveMember(tx, db(), data.messId, uid);
+    const member = await requireActiveMember(tx, db(), data.messId, uid);
     const [cycleSnap, summaryState] = await Promise.all([
       tx.get(db().doc(`messes/${data.messId}/billingCycles/${data.cycleId}`)),
       readCycleSummaryState(tx, db(), data.messId, data.cycleId),
@@ -115,6 +116,7 @@ export const submitHousingPayment = onCall(async (request) => {
       messId: data.messId,
       cycleId: data.cycleId,
       uid,
+      memberName: member.displayName,
       type: 'housingPayment',
       fundType: 'housing',
       status: 'pending',
@@ -161,7 +163,7 @@ export const submitBazarInvoice = onCall(async (request) => {
   }
 
   return runIdempotent(db(), data.messId, 'submitBazarInvoice', uid, data.idempotencyKey, data, async (tx) => {
-    await requireActiveMember(tx, db(), data.messId, uid);
+    const member = await requireActiveMember(tx, db(), data.messId, uid);
     const [cycleSnap, summaryState] = await Promise.all([
       tx.get(db().doc(`messes/${data.messId}/billingCycles/${data.cycleId}`)),
       readCycleSummaryState(tx, db(), data.messId, data.cycleId),
@@ -176,6 +178,7 @@ export const submitBazarInvoice = onCall(async (request) => {
       messId: data.messId,
       cycleId: data.cycleId,
       uid,
+      memberName: member.displayName,
       type: 'bazarExpense',
       fundType: 'meal',
       status: 'pending',

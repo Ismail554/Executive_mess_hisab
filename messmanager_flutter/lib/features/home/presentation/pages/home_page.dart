@@ -1,7 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../../../app/router/app_routes.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/domain/mess_enums.dart';
 import '../../../../core/extensions/context_extensions.dart';
@@ -158,6 +160,22 @@ class HomePage extends ConsumerWidget {
                               ),
                             ],
                           ],
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 12.h),
+                    Entrance(
+                      index: 6,
+                      child: AppCard(
+                        onTap: () {
+                          Haptics.tap();
+                          context.go(AppRoutes.wallet);
+                        },
+                        child: ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          leading: const Icon(Icons.history_rounded),
+                          title: Text('home.view_payment_logs'.tr()),
+                          trailing: const Icon(Icons.chevron_right),
                         ),
                       ),
                     ),

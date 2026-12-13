@@ -6,14 +6,16 @@ import '../../../../core/motion/motion_kit.dart';
 import '../../../../core/state/view_status.dart';
 import '../../../../core/widgets/app_error_state.dart';
 import '../../../../core/widgets/app_shimmer.dart';
+import '../../../auth/presentation/state/auth_notifier.dart';
 import '../state/wallet_notifier.dart';
 import '../widgets/bazar_invoice_sheet.dart';
 import '../widgets/deposit_topup_sheet.dart';
+import '../widgets/payment_logs_view.dart';
 import '../widgets/refund_choice_sheet.dart';
 import '../widgets/wallet_lists.dart';
 import '../widgets/wallet_status_strip.dart';
 
-/// Member Wallet tab with live status strip, action buttons, and activity tabs.
+/// Member Wallet tab with live status strip, payment logs, advances, and shared bazar.
 class WalletPage extends ConsumerWidget {
   const WalletPage({super.key});
 
@@ -24,6 +26,7 @@ class WalletPage extends ConsumerWidget {
     final advances = ref.watch(walletProvider.select((s) => s.advances));
     final sharedBazar = ref.watch(walletProvider.select((s) => s.sharedBazar));
     final errorKey = ref.watch(walletProvider.select((s) => s.errorKey));
+    final currentUid = ref.watch(authProvider.select((s) => s.membership?.uid));
 
     return DefaultTabController(
       length: 3,
@@ -32,7 +35,7 @@ class WalletPage extends ConsumerWidget {
           title: Text('wallet.title'.tr()),
           bottom: TabBar(
             tabs: [
-              Tab(text: 'wallet.tab_submissions'.tr()),
+              Tab(text: 'wallet.tab_payment_logs'.tr()),
               Tab(text: 'wallet.tab_advances'.tr()),
               Tab(text: 'wallet.tab_shared_bazar'.tr()),
             ],
@@ -76,7 +79,11 @@ class WalletPage extends ConsumerWidget {
                     ),
                   _ => TabBarView(
                       children: [
-                        SubmissionsList(items: submissions, onRefresh: () => ref.read(walletProvider.notifier).load()),
+                        PaymentLogsView(
+                          items: submissions,
+                          currentUid: currentUid,
+                          onRefresh: () => ref.read(walletProvider.notifier).load(),
+                        ),
                         AdvancesList(items: advances, onRefresh: () => ref.read(walletProvider.notifier).load()),
                         SharedBazarList(items: sharedBazar, onRefresh: () => ref.read(walletProvider.notifier).load()),
                       ],

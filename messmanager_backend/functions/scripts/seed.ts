@@ -129,6 +129,7 @@ async function seed(): Promise<void> {
     messId,
     cycleId,
     uid: 'u_karim',
+    memberName: 'Karim Hasan',
     type: 'bazarExpense',
     fundType: 'meal',
     status: 'pending',
@@ -139,6 +140,75 @@ async function seed(): Promise<void> {
     personalCreditPoisha: 185000,
     purchaseDateIso: todayIso,
     submittedAtUtc: nowIso,
+  });
+
+  const hoursAgoIso = (h: number) => new Date(Date.now() - h * 3600 * 1000).toISOString();
+
+  await db.doc(`messes/${messId}/billingCycles/${cycleId}/submissions/sub_dep_manager_1`).set({
+    id: 'sub_dep_manager_1',
+    messId,
+    cycleId,
+    uid: 'u_manager',
+    memberName: 'Tariqul Islam',
+    type: 'depositTopup',
+    fundType: 'meal',
+    status: 'approved',
+    originalAmountPoisha: 400000,
+    approvedAmountPoisha: 400000,
+    paymentMethod: 'bKash',
+    transferReference: 'BK992841',
+    submittedAtUtc: hoursAgoIso(48),
+  });
+
+  await db.doc(`messes/${messId}/billingCycles/${cycleId}/submissions/sub_house_karim_1`).set({
+    id: 'sub_house_karim_1',
+    messId,
+    cycleId,
+    uid: 'u_karim',
+    memberName: 'Karim Hasan',
+    type: 'housingPayment',
+    fundType: 'housing',
+    status: 'approved',
+    originalAmountPoisha: 650000,
+    approvedAmountPoisha: 650000,
+    paymentMethod: 'Bank Transfer',
+    transferReference: 'DBBL-44102',
+    billId: 'bill_dec_karim',
+    submittedAtUtc: hoursAgoIso(24),
+  });
+
+  await db.doc(`messes/${messId}/billingCycles/${cycleId}/submissions/sub_dep_rahim_1`).set({
+    id: 'sub_dep_rahim_1',
+    messId,
+    cycleId,
+    uid: 'u_rahim',
+    memberName: 'Rahim Uddin',
+    type: 'depositTopup',
+    fundType: 'meal',
+    status: 'approved',
+    originalAmountPoisha: 250000,
+    approvedAmountPoisha: 250000,
+    paymentMethod: 'Nagad',
+    transferReference: 'NG773120',
+    submittedAtUtc: hoursAgoIso(18),
+  });
+
+  await db.doc(`messes/${messId}/billingCycles/${cycleId}/submissions/sub_bazar_rahim_1`).set({
+    id: 'sub_bazar_rahim_1',
+    messId,
+    cycleId,
+    uid: 'u_rahim',
+    memberName: 'Rahim Uddin',
+    type: 'bazarExpense',
+    fundType: 'meal',
+    status: 'approved',
+    title: 'Rice, Fish & Vegetables (Daily Bazar)',
+    originalAmountPoisha: 245000,
+    approvedAmountPoisha: 245000,
+    fundingSource: 'personal',
+    personalCreditPoisha: 245000,
+    purchaseDateIso: todayIso,
+    submittedAtUtc: hoursAgoIso(6),
   });
 
   await db.doc(`messes/${messId}/billingCycles/${cycleId}/billAllocations/bill_dec_rahim`).set({

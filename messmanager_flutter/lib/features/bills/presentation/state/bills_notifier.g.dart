@@ -41,7 +41,7 @@ final class BillsNotifierProvider
   }
 }
 
-String _$billsNotifierHash() => r'7f70a29fa393bf2627c40b1109a4e2540b48596d';
+String _$billsNotifierHash() => r'ea3615342b2da58ad8e9518871186d7432baae30';
 
 abstract class _$BillsNotifier extends $Notifier<BillsState> {
   BillsState build();
