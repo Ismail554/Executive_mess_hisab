@@ -16,7 +16,10 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyDemoExecMessHisabWebKey0000000001',
+    apiKey: String.fromEnvironment(
+      'FIREBASE_WEB_API_KEY',
+      defaultValue: 'A-demo-emulator-web-placeholder-0000001',
+    ),
     appId: '1:100000000000:web:0000000000000000000000',
     messagingSenderId: '100000000000',
     projectId: 'demo-executive-mess-hisab',
@@ -25,7 +28,10 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyDemoExecMessHisabAndKey0000000001',
+    apiKey: String.fromEnvironment(
+      'FIREBASE_ANDROID_API_KEY',
+      defaultValue: 'A-demo-emulator-and-placeholder-0000001',
+    ),
     appId: '1:100000000000:android:0000000000000000000000',
     messagingSenderId: '100000000000',
     projectId: 'demo-executive-mess-hisab',
@@ -33,7 +39,10 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyDemoExecMessHisabIosKey0000000001',
+    apiKey: String.fromEnvironment(
+      'FIREBASE_IOS_API_KEY',
+      defaultValue: 'A-demo-emulator-ios-placeholder-0000001',
+    ),
     appId: '1:100000000000:ios:0000000000000000000000',
     messagingSenderId: '100000000000',
     projectId: 'demo-executive-mess-hisab',
@@ -42,7 +51,10 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyDemoExecMessHisabMacKey0000000001',
+    apiKey: String.fromEnvironment(
+      'FIREBASE_MACOS_API_KEY',
+      defaultValue: 'A-demo-emulator-mac-placeholder-0000001',
+    ),
     appId: '1:100000000000:ios:0000000000000000000000',
     messagingSenderId: '100000000000',
     projectId: 'demo-executive-mess-hisab',

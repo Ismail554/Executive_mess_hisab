@@ -4,7 +4,7 @@ import { connectFirestoreEmulator, initializeFirestore } from 'firebase/firestor
 import { connectFunctionsEmulator, getFunctions } from 'firebase/functions';
 
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || 'AIzaSyDemoExecutiveMessHisabWebKey000000',
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || 'A-demo-emulator-adm-placeholder-0000001',
   authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || 'demo-executive-mess-hisab.firebaseapp.com',
   projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || 'demo-executive-mess-hisab',
   storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || 'demo-executive-mess-hisab.firebasestorage.app',
