@@ -110,7 +110,7 @@ class _QuickTile extends StatelessWidget {
     return Pressable(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 11.h),
         decoration: BoxDecoration(
           color: theme.cardColor,
           borderRadius: BorderRadius.circular(14.r),
@@ -119,13 +119,18 @@ class _QuickTile extends StatelessWidget {
         child: Row(
           children: [
             CircleAvatar(
-              radius: 16.r,
+              radius: 14.r,
               backgroundColor: tint.withValues(alpha: 0.14),
-              child: Icon(icon, size: 17.r, color: tint),
+              child: Icon(icon, size: 16.r, color: tint),
             ),
-            SizedBox(width: 10.w),
+            SizedBox(width: 8.w),
             Expanded(
-              child: Text(label, style: theme.textTheme.labelLarge, maxLines: 1, overflow: TextOverflow.ellipsis),
+              child: Text(
+                label,
+                style: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
           ],
         ),

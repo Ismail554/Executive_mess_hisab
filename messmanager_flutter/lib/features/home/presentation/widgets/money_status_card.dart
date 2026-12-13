@@ -27,10 +27,10 @@ class MoneyStatusCard extends StatelessWidget {
     final hasDue = snapshot.housingDuePoisha > 0 || snapshot.estimatedAvailableMealPoisha < 0;
     final needsTopUp = snapshot.suggestedTopUpPoisha > 0;
     final (statusKey, badgeBg, badgeFg) = hasDue
-        ? ('home.status_due', scheme.errorContainer, scheme.onErrorContainer)
+        ? ('home.status_due', scheme.error.withValues(alpha: 0.12), scheme.error)
         : needsTopUp
-            ? ('home.status_low', scheme.tertiaryContainer, scheme.onTertiaryContainer)
-            : ('home.status_healthy', scheme.primaryContainer, scheme.onPrimaryContainer);
+            ? ('home.status_low', scheme.tertiary.withValues(alpha: 0.14), scheme.tertiary)
+            : ('home.status_healthy', scheme.primary.withValues(alpha: 0.12), scheme.primary);
 
     final memberName =
         (membership?.displayName.trim().isNotEmpty ?? false) ? membership!.displayName : 'home.member_guest'.tr();
@@ -60,7 +60,10 @@ class MoneyStatusCard extends StatelessWidget {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
                 decoration: BoxDecoration(color: badgeBg, borderRadius: BorderRadius.circular(20.r)),
-                child: Text(statusKey.tr(), style: theme.textTheme.labelSmall?.copyWith(color: badgeFg)),
+                child: Text(
+                  statusKey.tr(),
+                  style: theme.textTheme.labelSmall?.copyWith(color: badgeFg, fontWeight: FontWeight.w700),
+                ),
               ),
             ],
           ),
@@ -107,7 +110,11 @@ class _MetricItem extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: theme.textTheme.labelSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Text(label, style: theme.textTheme.labelSmall, maxLines: 1),
+        ),
         SizedBox(height: 3.h),
         Text(value, style: theme.textTheme.titleSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
       ],
