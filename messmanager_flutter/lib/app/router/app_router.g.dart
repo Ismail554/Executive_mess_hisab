@@ -66,7 +66,7 @@ final class AppRouterProvider
   }
 }
 
-String _$appRouterHash() => r'ebf090e7304f3e01fba2eecb02c55745422cbcf5';
+String _$appRouterHash() => r'39542a5f67f99187517beaf22f355b1e6022235b';
 
 final class AppRouterFamily extends $Family
     with $FunctionalFamilyOverride<GoRouter, Duration> {

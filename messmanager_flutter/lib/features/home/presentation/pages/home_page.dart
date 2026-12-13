@@ -43,6 +43,14 @@ class HomePage extends ConsumerWidget {
       appBar: AppBar(
         title: Text('home.title'.tr()),
         actions: [
+          IconButton(
+            tooltip: 'settlement.title'.tr(),
+            onPressed: () {
+              Haptics.tap();
+              context.push(AppRoutes.settlementMatrix);
+            },
+            icon: const Icon(Icons.table_chart_outlined),
+          ),
           TextButton(
             onPressed: () {
               Haptics.selection();

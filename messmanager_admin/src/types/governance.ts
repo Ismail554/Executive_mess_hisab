@@ -12,6 +12,12 @@ export interface MessMembership {
   displayName: string;
   email: string;
   phone: string;
+  memberCode?: string;
+  securityDepositPoisha?: number;
+  defaultSeatRentPoisha?: number;
+  foodMinimumPoisha?: number;
+  mealAdvancePoisha?: number;
+  exitStatus?: 'active' | 'exited';
   isActive: boolean;
   isResident: boolean;
   isMealEligible: boolean;
@@ -97,4 +103,94 @@ export interface GoogleSheetsSyncConfig {
   lastError?: string | null;
   updatedAtUtc?: string;
   updatedBy?: string;
+}
+
+export interface FoodMatrixRow {
+  uid: string;
+  memberCode: string;
+  displayName: string;
+  totalPayPoisha: number;
+  totalMeals: number;
+  totalCostPoisha: number;
+  owedOrDuePoisha: number;
+  foodMinimumPoisha: number;
+  mealAdvancePoisha: number;
+  securityDepositPoisha: number;
+}
+
+export interface HousingMatrixRow {
+  uid: string;
+  memberCode: string;
+  displayName: string;
+  seatRentPoisha: number;
+  gasPoisha: number;
+  internetPoisha: number;
+  electricityPoisha: number;
+  utilityTotalPoisha: number;
+  khalaBillPoisha: number;
+  previousDuePoisha: number;
+  housingTotalPoisha: number;
+  housingPaidPoisha: number;
+  housingDuePoisha: number;
+}
+
+export interface MemberExitRecord {
+  id?: string;
+  memberCode: string;
+  displayName: string;
+  securityDepositPoisha: number;
+  returnableDepositPoisha: number;
+  dueAuntBillPoisha: number;
+  foodDuePoisha: number;
+  othersDuePoisha: number;
+  totalDuesPoisha: number;
+  paidPoisha: number;
+  netDuePoisha: number;
+  notes?: string;
+}
+
+export interface SpecialEventRecord {
+  id: string;
+  title: string;
+  eventDateIso: string;
+  notes?: string;
+  contributions: Array<{ memberName: string; amountPoisha: number; note?: string }>;
+  expenses: Array<{ itemName: string; amountPoisha: number; buyerName?: string; note?: string }>;
+  totalCollectedPoisha: number;
+  totalExpensePoisha: number;
+  remainingBalancePoisha: number;
+}
+
+export interface CycleSettlementMatrix {
+  messId: string;
+  cycleId: string;
+  cycleLabel: string;
+  startDateIso: string;
+  endDateIso: string;
+  carryOverBazarPoisha: number;
+  totalTakaPoisha: number;
+  totalBazarPoisha: number;
+  cashInHandPoisha: number;
+  totalMeals: number;
+  mealRateExactBdt: number;
+  mealRatePoisha: number;
+  foodRows: FoodMatrixRow[];
+  housingRows: HousingMatrixRow[];
+  housingTotals: {
+    seatRentPoisha: number;
+    gasPoisha: number;
+    internetPoisha: number;
+    electricityPoisha: number;
+    utilityTotalPoisha: number;
+    khalaBillPoisha: number;
+    previousDuePoisha: number;
+    housingTotalPoisha: number;
+    housingPaidPoisha: number;
+    housingDuePoisha: number;
+    securityDepositPoisha: number;
+    foodMinimumPoisha: number;
+  };
+  memberExits: MemberExitRecord[];
+  specialEvents: SpecialEventRecord[];
+  computedAtUtc: string;
 }

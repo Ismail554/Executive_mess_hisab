@@ -28,6 +28,7 @@ abstract interface class WalletRepository {
     int advanceAllocatedPoisha = 0,
     int personalCreditPoisha = 0,
     required String purchaseDateIso,
+    List<String> coBuyers = const <String>[],
   });
 
   Future<Result<void>> requestRefundOrCarryForward({

@@ -71,16 +71,12 @@ class HomeQuickActions extends StatelessWidget {
             SizedBox(width: 10.w),
             Expanded(
               child: _QuickTile(
-                icon: isManager ? Icons.admin_panel_settings_outlined : Icons.restaurant_outlined,
-                label: (isManager ? 'home.action_manager' : 'home.action_meals').tr(),
+                icon: isManager ? Icons.admin_panel_settings_outlined : Icons.table_chart_outlined,
+                label: (isManager ? 'home.action_manager' : 'settlement.short_label').tr(),
                 tint: scheme.tertiary,
                 onTap: () {
                   Haptics.tap();
-                  if (isManager) {
-                    context.push(AppRoutes.managerWorkspace);
-                  } else {
-                    context.go(AppRoutes.meals);
-                  }
+                  context.push(isManager ? AppRoutes.managerWorkspace : AppRoutes.settlementMatrix);
                 },
               ),
             ),

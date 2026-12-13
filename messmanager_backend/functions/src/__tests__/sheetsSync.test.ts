@@ -4,13 +4,16 @@ import { configureSheetsSyncSchema } from '../callables/sheetsSync';
 import { CellValue, SheetsTransport, sanitizeSheetCell } from '../services/sheetsClient';
 import {
   SHEET_SCHEMAS,
+  formatAllCalculationSheetRows,
   formatAuditEventRow,
   formatBillRow,
+  formatFoodsCalculationSheetRows,
   formatJournalRow,
   formatMealOrderRow,
   formatMemberViewRow,
   formatSharedBazarRow,
 } from '../services/sheetsFormatters';
+import { computeCycleSettlementMatrix } from '../services/settlementMatrixEngine';
 import { backfillMessToSheets, syncRowToSheets } from '../services/sheetsSyncService';
 
 function createMockFirestore(initialDocs: Record<string, Record<string, unknown>> = {}) {
@@ -303,6 +306,31 @@ describe('Google Sheets sync service & schema validation', () => {
     transport.shouldFail = false;
     const backfill = await backfillMessToSheets(db, 'm1', transport);
     expect(backfill.skipped).toBeGreaterThanOrEqual(1);
+  });
+
+  it('formats All Calculation and Foods Calculation sheet layouts accurately', () => {
+    const matrix = computeCycleSettlementMatrix({
+      messId: 'm1',
+      cycleId: '2026-12',
+      cycleLabel: 'Nov 10 – Dec 10, 2026',
+      startDateIso: '2026-11-10',
+      endDateIso: '2026-12-10',
+      members: [{ uid: 'u1', memberCode: 'EH-001', displayName: 'Ismail', securityDepositPoisha: 250000, foodMinimumPoisha: 250000, mealAdvancePoisha: 225000 }],
+      mealOrders: [{ uid: 'u1', dateIso: '2026-11-10', status: 'locked', weightUnits: 100, guestCount: 1 }],
+      submissions: [{ uid: 'u1', type: 'depositTopup', status: 'approved', approvedAmountPoisha: 300000 }],
+      sharedBazars: [{ id: 'b1', approvedTotalPoisha: 150000 }],
+      billAllocations: [{ uid: 'u1', seatRentPoisha: 345000, gasPoisha: 41500, internetPoisha: 12300, electricityPoisha: 33300, khalaBillPoisha: 60000, shareAmountPoisha: 492100, paidAmountPoisha: 0 }],
+    });
+
+    const allRows = formatAllCalculationSheetRows(matrix);
+    expect(allRows[1][0]).toBe('EH - CODE');
+    expect(allRows[2][9]).toBe(4921);
+
+    const foodRows = formatFoodsCalculationSheetRows(matrix);
+    expect(foodRows[1][6]).toBe(3000);
+    expect(foodRows[1][7]).toBe(1500);
+    expect(foodRows[1][8]).toBe(1500);
+    expect(foodRows[1][9]).toBe(750);
   });
 
   it('validates Apps Script webhook URL requirements in configureSheetsSyncSchema', () => {

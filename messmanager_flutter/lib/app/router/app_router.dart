@@ -10,6 +10,7 @@ import '../../features/household/presentation/pages/notices_page.dart';
 import '../../features/manager/presentation/pages/manager_workspace_page.dart';
 import '../../features/meals/presentation/pages/meals_page.dart';
 import '../../features/more/presentation/pages/more_page.dart';
+import '../../features/settlement/presentation/pages/settlement_matrix_page.dart';
 import '../../features/shell/presentation/pages/app_shell_page.dart';
 import '../../features/splash/presentation/pages/splash_page.dart';
 import '../../features/wallet/presentation/pages/wallet_page.dart';
@@ -95,6 +96,14 @@ GoRouter appRouter(Ref ref, {Duration splashDuration = const Duration(millisecon
           key: state.pageKey,
           transition: AppTransition.sharedAxisY,
           child: const ManagerWorkspacePage(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.settlementMatrix,
+        pageBuilder: (context, state) => buildMotionPage(
+          key: state.pageKey,
+          transition: AppTransition.sharedAxisY,
+          child: const SettlementMatrixPage(),
         ),
       ),
     ],

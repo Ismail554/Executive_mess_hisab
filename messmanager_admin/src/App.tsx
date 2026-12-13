@@ -9,6 +9,7 @@ import { LoginPage } from './pages/LoginPage';
 import { MembersRbacPage } from './pages/MembersRbacPage';
 import { PoliciesPage } from './pages/PoliciesPage';
 import { ProvisionAccountPage } from './pages/ProvisionAccountPage';
+import { SettlementBillsPage } from './pages/SettlementBillsPage';
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user, loading } = useAuth();
@@ -38,6 +39,7 @@ export const App: React.FC = () => {
             }
           >
             <Route index element={<DashboardPage />} />
+            <Route path="settlement" element={<SettlementBillsPage />} />
             <Route path="provision" element={<ProvisionAccountPage />} />
             <Route path="members" element={<MembersRbacPage />} />
             <Route path="policies" element={<PoliciesPage />} />

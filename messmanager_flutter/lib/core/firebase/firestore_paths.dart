@@ -3,8 +3,11 @@ abstract final class FirestorePaths {
   static String userDoc(String uid) => 'users/$uid';
   static String messDoc(String messId) => 'messes/$messId';
   static String membershipDoc(String messId, String uid) => 'messes/$messId/memberships/$uid';
+  static String membershipsCol(String messId) => 'messes/$messId/memberships';
   static String memberViewDoc(String messId, String uid) => 'messes/$messId/memberViews/$uid';
   static String mealPreferenceDoc(String messId, String uid) => 'messes/$messId/mealPreferences/$uid';
+  static String memberExitsCol(String messId) => 'messes/$messId/memberExits';
+  static String specialEventsCol(String messId) => 'messes/$messId/specialEvents';
 
   static String sharedBazarViewsCol(String messId) => 'messes/$messId/sharedBazarViews';
   static String bazarAdvancesCol(String messId) => 'messes/$messId/bazarAdvances';
@@ -31,4 +34,6 @@ abstract final class FirestorePaths {
       'messes/$messId/billingCycles/$cycleId/financialSummary/current';
   static String fundTargetVersionsCol(String messId, String cycleId) =>
       'messes/$messId/billingCycles/$cycleId/fundTargetVersions';
+  static String settlementMatrixDoc(String messId, String cycleId) =>
+      'messes/$messId/billingCycles/$cycleId/settlementMatrix/current';
 }

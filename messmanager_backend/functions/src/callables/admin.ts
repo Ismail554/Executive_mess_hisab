@@ -1,7 +1,7 @@
 import * as admin from 'firebase-admin';
 import { HttpsError, onCall } from 'firebase-functions/v2/https';
 import { z } from 'zod';
-import { baseCommandSchema } from '../types/domain';
+import { baseCommandSchema, nonNegativePoishaSchema } from '../types/domain';
 import { requireActiveMember, requireAuthUid, requireSuperAdmin } from '../utils/auth';
 import { runIdempotent } from '../utils/idempotency';
 
@@ -12,6 +12,11 @@ export const provisionMemberSchema = baseCommandSchema.extend({
   password: z.string().min(6),
   displayName: z.string().min(2),
   phone: z.string().optional().default(''),
+  memberCode: z.string().trim().optional().default(''),
+  securityDepositPoisha: nonNegativePoishaSchema.optional().default(0),
+  defaultSeatRentPoisha: nonNegativePoishaSchema.optional().default(0),
+  foodMinimumPoisha: nonNegativePoishaSchema.optional().default(0),
+  mealAdvancePoisha: z.number().int().optional().default(0),
   isResident: z.boolean().default(true),
   isMealEligible: z.boolean().default(true),
   isBillEligible: z.boolean().default(true),
@@ -23,6 +28,12 @@ export const provisionMemberSchema = baseCommandSchema.extend({
 
 export const updatePermissionsSchema = baseCommandSchema.extend({
   targetUid: z.string().min(1),
+  memberCode: z.string().trim().optional(),
+  securityDepositPoisha: nonNegativePoishaSchema.optional(),
+  defaultSeatRentPoisha: nonNegativePoishaSchema.optional(),
+  foodMinimumPoisha: nonNegativePoishaSchema.optional(),
+  mealAdvancePoisha: z.number().int().optional(),
+  exitStatus: z.enum(['active', 'exited']).optional(),
   isActive: z.boolean(),
   isResident: z.boolean(),
   isMealEligible: z.boolean(),
@@ -38,6 +49,9 @@ export const createMessSchema = baseCommandSchema.extend({
   messName: z.string().min(2),
   initialCycleId: z.string().min(4),
   cycleLabel: z.string().min(2),
+  startDateIso: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).or(z.literal('')).optional().default(''),
+  endDateIso: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).or(z.literal('')).optional().default(''),
+  carryOverBazarPoisha: z.number().int().optional().default(0),
 });
 
 export const createPolicySchema = baseCommandSchema.extend({
@@ -99,6 +113,12 @@ export const provisionMemberAccount = onCall(async (request) => {
       displayName: data.displayName.trim(),
       email,
       phone: data.phone.trim(),
+      memberCode: data.memberCode.trim(),
+      securityDepositPoisha: data.securityDepositPoisha,
+      defaultSeatRentPoisha: data.defaultSeatRentPoisha,
+      foodMinimumPoisha: data.foodMinimumPoisha,
+      mealAdvancePoisha: data.mealAdvancePoisha,
+      exitStatus: 'active',
       isActive: true,
       isResident: data.isResident,
       isMealEligible: data.isMealEligible,
@@ -151,7 +171,7 @@ export const updateMembershipPermissions = onCall(async (request) => {
     const before = snap.data()!;
     const nowIso = new Date().toISOString();
 
-    const updatedFields = {
+    const updatedFields: Record<string, unknown> = {
       isActive: data.isActive,
       isResident: data.isResident,
       isMealEligible: data.isMealEligible,
@@ -162,6 +182,12 @@ export const updateMembershipPermissions = onCall(async (request) => {
       isCookView: data.isCookView,
       updatedAtUtc: nowIso,
     };
+    if (data.memberCode !== undefined) updatedFields.memberCode = data.memberCode;
+    if (data.securityDepositPoisha !== undefined) updatedFields.securityDepositPoisha = data.securityDepositPoisha;
+    if (data.defaultSeatRentPoisha !== undefined) updatedFields.defaultSeatRentPoisha = data.defaultSeatRentPoisha;
+    if (data.foodMinimumPoisha !== undefined) updatedFields.foodMinimumPoisha = data.foodMinimumPoisha;
+    if (data.mealAdvancePoisha !== undefined) updatedFields.mealAdvancePoisha = data.mealAdvancePoisha;
+    if (data.exitStatus !== undefined) updatedFields.exitStatus = data.exitStatus;
 
     tx.set(memberRef, updatedFields, { merge: true });
     const auditRef = db().collection(`messes/${data.messId}/auditEvents`).doc();
@@ -199,6 +225,9 @@ export const createMessAndCycle = onCall(async (request) => {
       messId: data.messId,
       status: 'open',
       label: data.cycleLabel.trim(),
+      startDateIso: data.startDateIso,
+      endDateIso: data.endDateIso,
+      carryOverBazarPoisha: data.carryOverBazarPoisha,
       openedAtUtc: nowIso,
     });
     tx.set(db().doc(`messes/${data.messId}/billingCycles/${data.initialCycleId}/financialSummary/current`), {

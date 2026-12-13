@@ -84,6 +84,7 @@ class WalletNotifier extends _$WalletNotifier {
     String? advanceId,
     int advanceAllocatedPoisha = 0,
     int personalCreditPoisha = 0,
+    List<String> coBuyers = const <String>[],
   }) {
     final dhaka = DhakaDateFormatter.toDhaka(DateTime.now());
     final dateIso = '${dhaka.year}-${dhaka.month.toString().padLeft(2, '0')}-${dhaka.day.toString().padLeft(2, '0')}';
@@ -98,6 +99,7 @@ class WalletNotifier extends _$WalletNotifier {
             advanceAllocatedPoisha: advanceAllocatedPoisha,
             personalCreditPoisha: personalCreditPoisha,
             purchaseDateIso: dateIso,
+            coBuyers: coBuyers,
           ),
     );
   }

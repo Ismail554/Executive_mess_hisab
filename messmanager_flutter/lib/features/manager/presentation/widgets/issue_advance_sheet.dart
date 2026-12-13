@@ -18,7 +18,7 @@ class IssueAdvanceSheet extends ConsumerStatefulWidget {
 
 class _IssueAdvanceSheetState extends ConsumerState<IssueAdvanceSheet> {
   final _formKey = GlobalKey<FormState>();
-  final _memberCtrl = TextEditingController(text: 'u_rahim');
+  final _memberCtrl = TextEditingController(text: 'u_farhan');
   final _amountCtrl = TextEditingController();
 
   @override

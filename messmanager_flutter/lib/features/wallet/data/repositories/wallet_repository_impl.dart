@@ -118,6 +118,7 @@ class WalletRepositoryImpl implements WalletRepository {
     int advanceAllocatedPoisha = 0,
     int personalCreditPoisha = 0,
     required String purchaseDateIso,
+    List<String> coBuyers = const <String>[],
   }) async {
     try {
       await gateway.call(
@@ -132,6 +133,7 @@ class WalletRepositoryImpl implements WalletRepository {
           'advanceAllocatedPoisha': advanceAllocatedPoisha,
           'personalCreditPoisha': personalCreditPoisha,
           'purchaseDateIso': purchaseDateIso,
+          'coBuyers': coBuyers,
         },
       );
       return const Result.success(null);

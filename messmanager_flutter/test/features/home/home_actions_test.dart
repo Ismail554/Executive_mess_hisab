@@ -62,7 +62,7 @@ class _StubWalletRepo implements WalletRepository {
   @override
   Future<Result<void>> requestRefundOrCarryForward({required String messId, required String cycleId, required RefundChoice choice, int requestedAmountPoisha = 0}) async => const Result.success(null);
   @override
-  Future<Result<void>> submitBazarInvoice({required String messId, required String cycleId, required String title, required int originalAmountPoisha, required FundingSourceType fundingSource, String? advanceId, int advanceAllocatedPoisha = 0, int personalCreditPoisha = 0, required String purchaseDateIso}) async => const Result.success(null);
+  Future<Result<void>> submitBazarInvoice({required String messId, required String cycleId, required String title, required int originalAmountPoisha, required FundingSourceType fundingSource, String? advanceId, int advanceAllocatedPoisha = 0, int personalCreditPoisha = 0, required String purchaseDateIso, List<String> coBuyers = const <String>[]}) async => const Result.success(null);
   @override
   Future<Result<void>> submitDepositTopup({required String messId, required String cycleId, required int amountPoisha, required String paymentMethod, required String transferReference}) async => const Result.success(null);
 }

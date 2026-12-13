@@ -25,10 +25,18 @@ export interface JournalLine {
   amountPoisha: number;
 }
 
+export type ExitStatus = 'active' | 'exited';
+
 export interface MembershipRecord {
   uid: string;
   messId: string;
   displayName: string;
+  memberCode?: string;
+  securityDepositPoisha?: number;
+  defaultSeatRentPoisha?: number;
+  foodMinimumPoisha?: number;
+  mealAdvancePoisha?: number;
+  exitStatus?: ExitStatus;
   isActive: boolean;
   isResident: boolean;
   isMealEligible: boolean;

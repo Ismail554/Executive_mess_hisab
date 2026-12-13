@@ -31,6 +31,12 @@ export {
 } from './callables/admin';
 export { configureGoogleSheetsSync, triggerGoogleSheetsBackfill } from './callables/sheetsSync';
 export {
+  getCycleSettlementMatrix,
+  recordMemberExitSettlement,
+  createSpecialEvent,
+  recordSpecialEventEntry,
+} from './callables/settlementAndEvents';
+export {
   onAuditEventCreatedForSheets,
   onJournalCreatedForSheets,
   onMealOrderWrittenForSheets,

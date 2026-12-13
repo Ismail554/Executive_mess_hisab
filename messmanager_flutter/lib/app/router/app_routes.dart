@@ -12,6 +12,7 @@ abstract final class AppRoutes {
 
   // Role-adaptive & household routes
   static const String managerWorkspace = '/manager';
+  static const String settlementMatrix = '/settlement';
   static const String notices = '/more/notices';
   static const String duties = '/more/duties';
   static const String disputes = '/more/disputes';

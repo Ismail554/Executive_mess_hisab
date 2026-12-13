@@ -32,6 +32,7 @@ class _BazarInvoiceSheetState extends ConsumerState<BazarInvoiceSheet> {
   final _titleCtrl = TextEditingController();
   final _amountCtrl = TextEditingController();
   final _advancePartCtrl = TextEditingController();
+  final _coBuyersCtrl = TextEditingController();
   FundingSourceType _source = FundingSourceType.personal;
   String? _selectedAdvanceId;
 
@@ -40,6 +41,7 @@ class _BazarInvoiceSheetState extends ConsumerState<BazarInvoiceSheet> {
     _titleCtrl.dispose();
     _amountCtrl.dispose();
     _advancePartCtrl.dispose();
+    _coBuyersCtrl.dispose();
     super.dispose();
   }
 
@@ -64,6 +66,12 @@ class _BazarInvoiceSheetState extends ConsumerState<BazarInvoiceSheet> {
         ? null
         : (_selectedAdvanceId ?? (openAdvances.isNotEmpty ? openAdvances.first.id : null));
 
+    final coBuyers = _coBuyersCtrl.text
+        .split(',')
+        .map((s) => s.trim())
+        .where((s) => s.isNotEmpty)
+        .toList();
+
     final err = await ref.read(walletProvider.notifier).submitBazar(
           title: _titleCtrl.text.trim(),
           originalAmountPoisha: totalPoisha,
@@ -71,6 +79,7 @@ class _BazarInvoiceSheetState extends ConsumerState<BazarInvoiceSheet> {
           advanceId: effectiveAdvanceId,
           advanceAllocatedPoisha: advPoisha,
           personalCreditPoisha: perPoisha,
+          coBuyers: coBuyers,
         );
     if (!mounted) return;
     if (err != null) {
@@ -165,6 +174,8 @@ class _BazarInvoiceSheetState extends ConsumerState<BazarInvoiceSheet> {
                   validator: (v) => Validators.positiveAmount(v)?.tr(),
                 ),
               ],
+              SizedBox(height: 12.h),
+              AppTextField(controller: _coBuyersCtrl, labelText: 'wallet.co_buyers'.tr()),
               SizedBox(height: 16.h),
               AppButton(label: 'common.submit'.tr(), isLoading: isSubmitting, onPressed: _submit),
             ],

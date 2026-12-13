@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$MemberBill {
 
- String get id; String get messId; String get cycleId; String get title; String get servicePeriodLabel; int get shareAmountPoisha; int get paidAmountPoisha; String get dueDateIso; bool get isSettled;
+ String get id; String get messId; String get cycleId; String get title; String get servicePeriodLabel; int get shareAmountPoisha; String get memberCode; String get memberName; int get seatRentPoisha; int get gasPoisha; int get internetPoisha; int get electricityPoisha; int get utilityTotalPoisha; int get khalaBillPoisha; int get previousDuePoisha; int get paidAmountPoisha; String get dueDateIso; bool get isSettled;
 /// Create a copy of MemberBill
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $MemberBillCopyWith<MemberBill> get copyWith => _$MemberBillCopyWithImpl<MemberB
 @override
 bool operator ==(Object other) {
   final _this = this as MemberBill;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MemberBill&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.messId, _this.messId) || other.messId == _this.messId)&&(identical(other.cycleId, _this.cycleId) || other.cycleId == _this.cycleId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.servicePeriodLabel, _this.servicePeriodLabel) || other.servicePeriodLabel == _this.servicePeriodLabel)&&(identical(other.shareAmountPoisha, _this.shareAmountPoisha) || other.shareAmountPoisha == _this.shareAmountPoisha)&&(identical(other.paidAmountPoisha, _this.paidAmountPoisha) || other.paidAmountPoisha == _this.paidAmountPoisha)&&(identical(other.dueDateIso, _this.dueDateIso) || other.dueDateIso == _this.dueDateIso)&&(identical(other.isSettled, _this.isSettled) || other.isSettled == _this.isSettled));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MemberBill&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.messId, _this.messId) || other.messId == _this.messId)&&(identical(other.cycleId, _this.cycleId) || other.cycleId == _this.cycleId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.servicePeriodLabel, _this.servicePeriodLabel) || other.servicePeriodLabel == _this.servicePeriodLabel)&&(identical(other.shareAmountPoisha, _this.shareAmountPoisha) || other.shareAmountPoisha == _this.shareAmountPoisha)&&(identical(other.memberCode, _this.memberCode) || other.memberCode == _this.memberCode)&&(identical(other.memberName, _this.memberName) || other.memberName == _this.memberName)&&(identical(other.seatRentPoisha, _this.seatRentPoisha) || other.seatRentPoisha == _this.seatRentPoisha)&&(identical(other.gasPoisha, _this.gasPoisha) || other.gasPoisha == _this.gasPoisha)&&(identical(other.internetPoisha, _this.internetPoisha) || other.internetPoisha == _this.internetPoisha)&&(identical(other.electricityPoisha, _this.electricityPoisha) || other.electricityPoisha == _this.electricityPoisha)&&(identical(other.utilityTotalPoisha, _this.utilityTotalPoisha) || other.utilityTotalPoisha == _this.utilityTotalPoisha)&&(identical(other.khalaBillPoisha, _this.khalaBillPoisha) || other.khalaBillPoisha == _this.khalaBillPoisha)&&(identical(other.previousDuePoisha, _this.previousDuePoisha) || other.previousDuePoisha == _this.previousDuePoisha)&&(identical(other.paidAmountPoisha, _this.paidAmountPoisha) || other.paidAmountPoisha == _this.paidAmountPoisha)&&(identical(other.dueDateIso, _this.dueDateIso) || other.dueDateIso == _this.dueDateIso)&&(identical(other.isSettled, _this.isSettled) || other.isSettled == _this.isSettled));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as MemberBill;
-  return Object.hash(runtimeType,_this.id,_this.messId,_this.cycleId,_this.title,_this.servicePeriodLabel,_this.shareAmountPoisha,_this.paidAmountPoisha,_this.dueDateIso,_this.isSettled);
+  return Object.hash(runtimeType,_this.id,_this.messId,_this.cycleId,_this.title,_this.servicePeriodLabel,_this.shareAmountPoisha,_this.memberCode,_this.memberName,_this.seatRentPoisha,_this.gasPoisha,_this.internetPoisha,_this.electricityPoisha,_this.utilityTotalPoisha,_this.khalaBillPoisha,_this.previousDuePoisha,_this.paidAmountPoisha,_this.dueDateIso,_this.isSettled);
 }
 
 @override
 String toString() {
   final _this = this as MemberBill;
-  return 'MemberBill(id: ${_this.id}, messId: ${_this.messId}, cycleId: ${_this.cycleId}, title: ${_this.title}, servicePeriodLabel: ${_this.servicePeriodLabel}, shareAmountPoisha: ${_this.shareAmountPoisha}, paidAmountPoisha: ${_this.paidAmountPoisha}, dueDateIso: ${_this.dueDateIso}, isSettled: ${_this.isSettled})';
+  return 'MemberBill(id: ${_this.id}, messId: ${_this.messId}, cycleId: ${_this.cycleId}, title: ${_this.title}, servicePeriodLabel: ${_this.servicePeriodLabel}, shareAmountPoisha: ${_this.shareAmountPoisha}, memberCode: ${_this.memberCode}, memberName: ${_this.memberName}, seatRentPoisha: ${_this.seatRentPoisha}, gasPoisha: ${_this.gasPoisha}, internetPoisha: ${_this.internetPoisha}, electricityPoisha: ${_this.electricityPoisha}, utilityTotalPoisha: ${_this.utilityTotalPoisha}, khalaBillPoisha: ${_this.khalaBillPoisha}, previousDuePoisha: ${_this.previousDuePoisha}, paidAmountPoisha: ${_this.paidAmountPoisha}, dueDateIso: ${_this.dueDateIso}, isSettled: ${_this.isSettled})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $MemberBillCopyWith<$Res>  {
   factory $MemberBillCopyWith(MemberBill value, $Res Function(MemberBill) _then) = _$MemberBillCopyWithImpl;
 @useResult
 $Res call({
- String id, String messId, String cycleId, String title, String servicePeriodLabel, int shareAmountPoisha, int paidAmountPoisha, String dueDateIso, bool isSettled
+ String id, String messId, String cycleId, String title, String servicePeriodLabel, int shareAmountPoisha, String memberCode, String memberName, int seatRentPoisha, int gasPoisha, int internetPoisha, int electricityPoisha, int utilityTotalPoisha, int khalaBillPoisha, int previousDuePoisha, int paidAmountPoisha, String dueDateIso, bool isSettled
 });
 
 
@@ -71,7 +71,7 @@ class _$MemberBillCopyWithImpl<$Res>
 
 /// Create a copy of MemberBill
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? messId = null,Object? cycleId = null,Object? title = null,Object? servicePeriodLabel = null,Object? shareAmountPoisha = null,Object? paidAmountPoisha = null,Object? dueDateIso = null,Object? isSettled = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? messId = null,Object? cycleId = null,Object? title = null,Object? servicePeriodLabel = null,Object? shareAmountPoisha = null,Object? memberCode = null,Object? memberName = null,Object? seatRentPoisha = null,Object? gasPoisha = null,Object? internetPoisha = null,Object? electricityPoisha = null,Object? utilityTotalPoisha = null,Object? khalaBillPoisha = null,Object? previousDuePoisha = null,Object? paidAmountPoisha = null,Object? dueDateIso = null,Object? isSettled = null,}) {
   return _then(MemberBill(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,messId: null == messId ? _self.messId : messId // ignore: cast_nullable_to_non_nullable
@@ -79,6 +79,15 @@ as String,cycleId: null == cycleId ? _self.cycleId : cycleId // ignore: cast_nul
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,servicePeriodLabel: null == servicePeriodLabel ? _self.servicePeriodLabel : servicePeriodLabel // ignore: cast_nullable_to_non_nullable
 as String,shareAmountPoisha: null == shareAmountPoisha ? _self.shareAmountPoisha : shareAmountPoisha // ignore: cast_nullable_to_non_nullable
+as int,memberCode: null == memberCode ? _self.memberCode : memberCode // ignore: cast_nullable_to_non_nullable
+as String,memberName: null == memberName ? _self.memberName : memberName // ignore: cast_nullable_to_non_nullable
+as String,seatRentPoisha: null == seatRentPoisha ? _self.seatRentPoisha : seatRentPoisha // ignore: cast_nullable_to_non_nullable
+as int,gasPoisha: null == gasPoisha ? _self.gasPoisha : gasPoisha // ignore: cast_nullable_to_non_nullable
+as int,internetPoisha: null == internetPoisha ? _self.internetPoisha : internetPoisha // ignore: cast_nullable_to_non_nullable
+as int,electricityPoisha: null == electricityPoisha ? _self.electricityPoisha : electricityPoisha // ignore: cast_nullable_to_non_nullable
+as int,utilityTotalPoisha: null == utilityTotalPoisha ? _self.utilityTotalPoisha : utilityTotalPoisha // ignore: cast_nullable_to_non_nullable
+as int,khalaBillPoisha: null == khalaBillPoisha ? _self.khalaBillPoisha : khalaBillPoisha // ignore: cast_nullable_to_non_nullable
+as int,previousDuePoisha: null == previousDuePoisha ? _self.previousDuePoisha : previousDuePoisha // ignore: cast_nullable_to_non_nullable
 as int,paidAmountPoisha: null == paidAmountPoisha ? _self.paidAmountPoisha : paidAmountPoisha // ignore: cast_nullable_to_non_nullable
 as int,dueDateIso: null == dueDateIso ? _self.dueDateIso : dueDateIso // ignore: cast_nullable_to_non_nullable
 as String,isSettled: null == isSettled ? _self.isSettled : isSettled // ignore: cast_nullable_to_non_nullable
@@ -167,10 +176,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String messId,  String cycleId,  String title,  String servicePeriodLabel,  int shareAmountPoisha,  int paidAmountPoisha,  String dueDateIso,  bool isSettled)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String messId,  String cycleId,  String title,  String servicePeriodLabel,  int shareAmountPoisha,  String memberCode,  String memberName,  int seatRentPoisha,  int gasPoisha,  int internetPoisha,  int electricityPoisha,  int utilityTotalPoisha,  int khalaBillPoisha,  int previousDuePoisha,  int paidAmountPoisha,  String dueDateIso,  bool isSettled)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _MemberBill() when $default != null:
-return $default(_that.id,_that.messId,_that.cycleId,_that.title,_that.servicePeriodLabel,_that.shareAmountPoisha,_that.paidAmountPoisha,_that.dueDateIso,_that.isSettled);case _:
+return $default(_that.id,_that.messId,_that.cycleId,_that.title,_that.servicePeriodLabel,_that.shareAmountPoisha,_that.memberCode,_that.memberName,_that.seatRentPoisha,_that.gasPoisha,_that.internetPoisha,_that.electricityPoisha,_that.utilityTotalPoisha,_that.khalaBillPoisha,_that.previousDuePoisha,_that.paidAmountPoisha,_that.dueDateIso,_that.isSettled);case _:
   return orElse();
 
 }
@@ -188,10 +197,10 @@ return $default(_that.id,_that.messId,_that.cycleId,_that.title,_that.servicePer
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String messId,  String cycleId,  String title,  String servicePeriodLabel,  int shareAmountPoisha,  int paidAmountPoisha,  String dueDateIso,  bool isSettled)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String messId,  String cycleId,  String title,  String servicePeriodLabel,  int shareAmountPoisha,  String memberCode,  String memberName,  int seatRentPoisha,  int gasPoisha,  int internetPoisha,  int electricityPoisha,  int utilityTotalPoisha,  int khalaBillPoisha,  int previousDuePoisha,  int paidAmountPoisha,  String dueDateIso,  bool isSettled)  $default,) {final _that = this;
 switch (_that) {
 case _MemberBill():
-return $default(_that.id,_that.messId,_that.cycleId,_that.title,_that.servicePeriodLabel,_that.shareAmountPoisha,_that.paidAmountPoisha,_that.dueDateIso,_that.isSettled);case _:
+return $default(_that.id,_that.messId,_that.cycleId,_that.title,_that.servicePeriodLabel,_that.shareAmountPoisha,_that.memberCode,_that.memberName,_that.seatRentPoisha,_that.gasPoisha,_that.internetPoisha,_that.electricityPoisha,_that.utilityTotalPoisha,_that.khalaBillPoisha,_that.previousDuePoisha,_that.paidAmountPoisha,_that.dueDateIso,_that.isSettled);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -208,10 +217,10 @@ return $default(_that.id,_that.messId,_that.cycleId,_that.title,_that.servicePer
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String messId,  String cycleId,  String title,  String servicePeriodLabel,  int shareAmountPoisha,  int paidAmountPoisha,  String dueDateIso,  bool isSettled)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String messId,  String cycleId,  String title,  String servicePeriodLabel,  int shareAmountPoisha,  String memberCode,  String memberName,  int seatRentPoisha,  int gasPoisha,  int internetPoisha,  int electricityPoisha,  int utilityTotalPoisha,  int khalaBillPoisha,  int previousDuePoisha,  int paidAmountPoisha,  String dueDateIso,  bool isSettled)?  $default,) {final _that = this;
 switch (_that) {
 case _MemberBill() when $default != null:
-return $default(_that.id,_that.messId,_that.cycleId,_that.title,_that.servicePeriodLabel,_that.shareAmountPoisha,_that.paidAmountPoisha,_that.dueDateIso,_that.isSettled);case _:
+return $default(_that.id,_that.messId,_that.cycleId,_that.title,_that.servicePeriodLabel,_that.shareAmountPoisha,_that.memberCode,_that.memberName,_that.seatRentPoisha,_that.gasPoisha,_that.internetPoisha,_that.electricityPoisha,_that.utilityTotalPoisha,_that.khalaBillPoisha,_that.previousDuePoisha,_that.paidAmountPoisha,_that.dueDateIso,_that.isSettled);case _:
   return null;
 
 }
@@ -223,7 +232,7 @@ return $default(_that.id,_that.messId,_that.cycleId,_that.title,_that.servicePer
 @JsonSerializable()
 
 class _MemberBill extends MemberBill {
-  const _MemberBill({required this.id, required this.messId, required this.cycleId, required this.title, required this.servicePeriodLabel, required this.shareAmountPoisha, this.paidAmountPoisha = 0, this.dueDateIso = '', this.isSettled = false}): super._();
+  const _MemberBill({required this.id, required this.messId, required this.cycleId, required this.title, required this.servicePeriodLabel, required this.shareAmountPoisha, this.memberCode = '', this.memberName = '', this.seatRentPoisha = 0, this.gasPoisha = 0, this.internetPoisha = 0, this.electricityPoisha = 0, this.utilityTotalPoisha = 0, this.khalaBillPoisha = 0, this.previousDuePoisha = 0, this.paidAmountPoisha = 0, this.dueDateIso = '', this.isSettled = false}): super._();
   factory _MemberBill.fromJson(Map<String, dynamic> json) => _$MemberBillFromJson(json);
 
 @override final  String id;
@@ -232,6 +241,15 @@ class _MemberBill extends MemberBill {
 @override final  String title;
 @override final  String servicePeriodLabel;
 @override final  int shareAmountPoisha;
+@override@JsonKey() final  String memberCode;
+@override@JsonKey() final  String memberName;
+@override@JsonKey() final  int seatRentPoisha;
+@override@JsonKey() final  int gasPoisha;
+@override@JsonKey() final  int internetPoisha;
+@override@JsonKey() final  int electricityPoisha;
+@override@JsonKey() final  int utilityTotalPoisha;
+@override@JsonKey() final  int khalaBillPoisha;
+@override@JsonKey() final  int previousDuePoisha;
 @override@JsonKey() final  int paidAmountPoisha;
 @override@JsonKey() final  String dueDateIso;
 @override@JsonKey() final  bool isSettled;
@@ -249,18 +267,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MemberBill&&(identical(other.id, id) || other.id == id)&&(identical(other.messId, messId) || other.messId == messId)&&(identical(other.cycleId, cycleId) || other.cycleId == cycleId)&&(identical(other.title, title) || other.title == title)&&(identical(other.servicePeriodLabel, servicePeriodLabel) || other.servicePeriodLabel == servicePeriodLabel)&&(identical(other.shareAmountPoisha, shareAmountPoisha) || other.shareAmountPoisha == shareAmountPoisha)&&(identical(other.paidAmountPoisha, paidAmountPoisha) || other.paidAmountPoisha == paidAmountPoisha)&&(identical(other.dueDateIso, dueDateIso) || other.dueDateIso == dueDateIso)&&(identical(other.isSettled, isSettled) || other.isSettled == isSettled));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MemberBill&&(identical(other.id, id) || other.id == id)&&(identical(other.messId, messId) || other.messId == messId)&&(identical(other.cycleId, cycleId) || other.cycleId == cycleId)&&(identical(other.title, title) || other.title == title)&&(identical(other.servicePeriodLabel, servicePeriodLabel) || other.servicePeriodLabel == servicePeriodLabel)&&(identical(other.shareAmountPoisha, shareAmountPoisha) || other.shareAmountPoisha == shareAmountPoisha)&&(identical(other.memberCode, memberCode) || other.memberCode == memberCode)&&(identical(other.memberName, memberName) || other.memberName == memberName)&&(identical(other.seatRentPoisha, seatRentPoisha) || other.seatRentPoisha == seatRentPoisha)&&(identical(other.gasPoisha, gasPoisha) || other.gasPoisha == gasPoisha)&&(identical(other.internetPoisha, internetPoisha) || other.internetPoisha == internetPoisha)&&(identical(other.electricityPoisha, electricityPoisha) || other.electricityPoisha == electricityPoisha)&&(identical(other.utilityTotalPoisha, utilityTotalPoisha) || other.utilityTotalPoisha == utilityTotalPoisha)&&(identical(other.khalaBillPoisha, khalaBillPoisha) || other.khalaBillPoisha == khalaBillPoisha)&&(identical(other.previousDuePoisha, previousDuePoisha) || other.previousDuePoisha == previousDuePoisha)&&(identical(other.paidAmountPoisha, paidAmountPoisha) || other.paidAmountPoisha == paidAmountPoisha)&&(identical(other.dueDateIso, dueDateIso) || other.dueDateIso == dueDateIso)&&(identical(other.isSettled, isSettled) || other.isSettled == isSettled));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,messId,cycleId,title,servicePeriodLabel,shareAmountPoisha,paidAmountPoisha,dueDateIso,isSettled);
+    return Object.hash(runtimeType,id,messId,cycleId,title,servicePeriodLabel,shareAmountPoisha,memberCode,memberName,seatRentPoisha,gasPoisha,internetPoisha,electricityPoisha,utilityTotalPoisha,khalaBillPoisha,previousDuePoisha,paidAmountPoisha,dueDateIso,isSettled);
 }
 
 @override
 String toString() {
-    return 'MemberBill(id: $id, messId: $messId, cycleId: $cycleId, title: $title, servicePeriodLabel: $servicePeriodLabel, shareAmountPoisha: $shareAmountPoisha, paidAmountPoisha: $paidAmountPoisha, dueDateIso: $dueDateIso, isSettled: $isSettled)';
+    return 'MemberBill(id: $id, messId: $messId, cycleId: $cycleId, title: $title, servicePeriodLabel: $servicePeriodLabel, shareAmountPoisha: $shareAmountPoisha, memberCode: $memberCode, memberName: $memberName, seatRentPoisha: $seatRentPoisha, gasPoisha: $gasPoisha, internetPoisha: $internetPoisha, electricityPoisha: $electricityPoisha, utilityTotalPoisha: $utilityTotalPoisha, khalaBillPoisha: $khalaBillPoisha, previousDuePoisha: $previousDuePoisha, paidAmountPoisha: $paidAmountPoisha, dueDateIso: $dueDateIso, isSettled: $isSettled)';
 }
 
 
@@ -271,7 +289,7 @@ abstract mixin class _$MemberBillCopyWith<$Res> implements $MemberBillCopyWith<$
   factory _$MemberBillCopyWith(_MemberBill value, $Res Function(_MemberBill) _then) = __$MemberBillCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String messId, String cycleId, String title, String servicePeriodLabel, int shareAmountPoisha, int paidAmountPoisha, String dueDateIso, bool isSettled
+ String id, String messId, String cycleId, String title, String servicePeriodLabel, int shareAmountPoisha, String memberCode, String memberName, int seatRentPoisha, int gasPoisha, int internetPoisha, int electricityPoisha, int utilityTotalPoisha, int khalaBillPoisha, int previousDuePoisha, int paidAmountPoisha, String dueDateIso, bool isSettled
 });
 
 
@@ -288,7 +306,7 @@ class __$MemberBillCopyWithImpl<$Res>
 
 /// Create a copy of MemberBill
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? messId = null,Object? cycleId = null,Object? title = null,Object? servicePeriodLabel = null,Object? shareAmountPoisha = null,Object? paidAmountPoisha = null,Object? dueDateIso = null,Object? isSettled = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? messId = null,Object? cycleId = null,Object? title = null,Object? servicePeriodLabel = null,Object? shareAmountPoisha = null,Object? memberCode = null,Object? memberName = null,Object? seatRentPoisha = null,Object? gasPoisha = null,Object? internetPoisha = null,Object? electricityPoisha = null,Object? utilityTotalPoisha = null,Object? khalaBillPoisha = null,Object? previousDuePoisha = null,Object? paidAmountPoisha = null,Object? dueDateIso = null,Object? isSettled = null,}) {
   return _then(_MemberBill(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,messId: null == messId ? _self.messId : messId // ignore: cast_nullable_to_non_nullable
@@ -296,6 +314,15 @@ as String,cycleId: null == cycleId ? _self.cycleId : cycleId // ignore: cast_nul
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,servicePeriodLabel: null == servicePeriodLabel ? _self.servicePeriodLabel : servicePeriodLabel // ignore: cast_nullable_to_non_nullable
 as String,shareAmountPoisha: null == shareAmountPoisha ? _self.shareAmountPoisha : shareAmountPoisha // ignore: cast_nullable_to_non_nullable
+as int,memberCode: null == memberCode ? _self.memberCode : memberCode // ignore: cast_nullable_to_non_nullable
+as String,memberName: null == memberName ? _self.memberName : memberName // ignore: cast_nullable_to_non_nullable
+as String,seatRentPoisha: null == seatRentPoisha ? _self.seatRentPoisha : seatRentPoisha // ignore: cast_nullable_to_non_nullable
+as int,gasPoisha: null == gasPoisha ? _self.gasPoisha : gasPoisha // ignore: cast_nullable_to_non_nullable
+as int,internetPoisha: null == internetPoisha ? _self.internetPoisha : internetPoisha // ignore: cast_nullable_to_non_nullable
+as int,electricityPoisha: null == electricityPoisha ? _self.electricityPoisha : electricityPoisha // ignore: cast_nullable_to_non_nullable
+as int,utilityTotalPoisha: null == utilityTotalPoisha ? _self.utilityTotalPoisha : utilityTotalPoisha // ignore: cast_nullable_to_non_nullable
+as int,khalaBillPoisha: null == khalaBillPoisha ? _self.khalaBillPoisha : khalaBillPoisha // ignore: cast_nullable_to_non_nullable
+as int,previousDuePoisha: null == previousDuePoisha ? _self.previousDuePoisha : previousDuePoisha // ignore: cast_nullable_to_non_nullable
 as int,paidAmountPoisha: null == paidAmountPoisha ? _self.paidAmountPoisha : paidAmountPoisha // ignore: cast_nullable_to_non_nullable
 as int,dueDateIso: null == dueDateIso ? _self.dueDateIso : dueDateIso // ignore: cast_nullable_to_non_nullable
 as String,isSettled: null == isSettled ? _self.isSettled : isSettled // ignore: cast_nullable_to_non_nullable

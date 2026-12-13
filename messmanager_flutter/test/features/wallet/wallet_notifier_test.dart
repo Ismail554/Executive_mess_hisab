@@ -58,6 +58,7 @@ class _StubWalletRepo implements WalletRepository {
     int advanceAllocatedPoisha = 0,
     int personalCreditPoisha = 0,
     required String purchaseDateIso,
+    List<String> coBuyers = const <String>[],
   }) async =>
       const Result.success(null);
 

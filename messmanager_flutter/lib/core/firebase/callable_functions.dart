@@ -12,4 +12,9 @@ abstract final class CallableFunctions {
   static const String recordCashReconciliation = 'recordCashReconciliation';
   static const String initiateHandover = 'initiateHandover';
   static const String transitionBillingCycle = 'transitionBillingCycle';
+  static const String createHousingBill = 'createHousingBill';
+  static const String getCycleSettlementMatrix = 'getCycleSettlementMatrix';
+  static const String recordMemberExitSettlement = 'recordMemberExitSettlement';
+  static const String createSpecialEvent = 'createSpecialEvent';
+  static const String recordSpecialEventEntry = 'recordSpecialEventEntry';
 }

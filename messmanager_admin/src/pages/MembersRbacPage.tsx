@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { collection, getDocs } from 'firebase/firestore';
 import { Search, Edit3 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { formatBdtPoisha } from '../lib/bdtFormat';
 import { callBackend } from '../lib/callableGateway';
 import { db } from '../lib/firebase';
 import { MessMembership } from '../types/governance';
@@ -44,6 +45,10 @@ export const MembersRbacPage: React.FC = () => {
     try {
       await callBackend('updateMembershipPermissions', activeMessId, {
         targetUid: editing.uid,
+        memberCode: editing.memberCode ?? '',
+        defaultSeatRentPoisha: editing.defaultSeatRentPoisha ?? 0,
+        securityDepositPoisha: editing.securityDepositPoisha ?? 0,
+        foodMinimumPoisha: editing.foodMinimumPoisha ?? 0,
         isActive: editing.isActive,
         isResident: editing.isResident,
         isMealEligible: editing.isMealEligible,
@@ -98,8 +103,10 @@ export const MembersRbacPage: React.FC = () => {
         <table className="w-full text-left text-sm">
           <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
             <tr>
+              <th className="px-4 py-3">Code</th>
               <th className="px-4 py-3">Member</th>
               <th className="px-4 py-3">Status</th>
+              <th className="px-4 py-3">Seat Rent / (U) Paid</th>
               <th className="px-4 py-3">Eligibility</th>
               <th className="px-4 py-3">Operational Roles</th>
               <th className="px-4 py-3 text-right">Action</th>
@@ -108,6 +115,9 @@ export const MembersRbacPage: React.FC = () => {
           <tbody className="divide-y divide-slate-100">
             {filtered.map((m) => (
               <tr key={m.uid}>
+                <td className="px-4 py-3 font-mono text-xs font-semibold text-teal-800">
+                  {m.memberCode || '—'}
+                </td>
                 <td className="px-4 py-3">
                   <div className="font-semibold text-slate-900">{m.displayName}</div>
                   <div className="text-xs text-slate-500">{m.email} · {m.uid}</div>
@@ -120,6 +130,10 @@ export const MembersRbacPage: React.FC = () => {
                   >
                     {m.isActive ? 'Active' : 'Inactive'}
                   </span>
+                </td>
+                <td className="px-4 py-3 text-xs text-slate-700">
+                  <div>Rent: {formatBdtPoisha(m.defaultSeatRentPoisha ?? 0)}</div>
+                  <div className="text-slate-500">(U): {formatBdtPoisha(m.securityDepositPoisha ?? 0)}</div>
                 </td>
                 <td className="px-4 py-3 text-xs text-slate-600">
                   {[m.isResident && 'Resident', m.isMealEligible && 'Meal', m.isBillEligible && 'Bill']

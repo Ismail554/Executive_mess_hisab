@@ -8,13 +8,16 @@ import {
 import {
   SHEET_SCHEMAS,
   computeRowHash,
+  formatAllCalculationSheetRows,
   formatAuditEventRow,
   formatBillRow,
+  formatFoodsCalculationSheetRows,
   formatJournalRow,
   formatMealOrderRow,
   formatMemberViewRow,
   formatSharedBazarRow,
 } from './sheetsFormatters';
+import { CycleSettlementMatrixResult } from './settlementMatrixEngine';
 
 export type SheetsStreamKey =
   | 'auditEvents'
@@ -278,5 +281,50 @@ export async function backfillMessToSheets(
     else summary.failed += 1;
   }
 
+  await syncCalculationSheetsToSheets(db, messId, activeCycleId, transportOverride);
+
   return summary;
+}
+
+export async function syncCalculationSheetsToSheets(
+  db: admin.firestore.Firestore,
+  messId: string,
+  cycleId: string,
+  transportOverride?: SheetsTransport,
+): Promise<{ updated: boolean }> {
+  const integrationSnap = await db.doc(`messes/${messId}/integrations/googleSheets`).get();
+  if (!integrationSnap.exists) return { updated: false };
+  const config = integrationSnap.data() as Partial<GoogleSheetsSyncConfig>;
+  if (!config.enabled || !config.spreadsheetId?.trim()) return { updated: false };
+
+  const effectiveCycle = cycleId || '2026-12';
+  const matrixSnap = await db
+    .doc(`messes/${messId}/billingCycles/${effectiveCycle}/settlementMatrix/current`)
+    .get();
+  if (!matrixSnap.exists) return { updated: false };
+
+  const matrix = matrixSnap.data() as CycleSettlementMatrixResult;
+  const transport =
+    transportOverride ??
+    buildSheetsTransport({
+      enabled: true,
+      spreadsheetId: config.spreadsheetId.trim(),
+      transport: config.transport ?? 'sheetsApi',
+      webhookUrl: config.webhookUrl,
+      streams: { ...DEFAULT_SHEETS_STREAMS, ...(config.streams ?? {}) },
+    });
+
+  if (!transport.replaceSheetValues) return { updated: false };
+
+  await transport.replaceSheetValues(
+    config.spreadsheetId.trim(),
+    'All Calculation',
+    formatAllCalculationSheetRows(matrix),
+  );
+  await transport.replaceSheetValues(
+    config.spreadsheetId.trim(),
+    'Foods Calculation',
+    formatFoodsCalculationSheetRows(matrix),
+  );
+  return { updated: true };
 }

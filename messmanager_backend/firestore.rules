@@ -147,6 +147,16 @@ service cloud.firestore {
         allow write: if false;
       }
 
+      match /memberExits/{exitId} {
+        allow read: if isActiveMember(messId) || isSuperAdmin();
+        allow write: if false;
+      }
+
+      match /specialEvents/{eventId} {
+        allow read: if isActiveMember(messId) || isSuperAdmin();
+        allow write: if false;
+      }
+
       match /accountBalances/{accountId} {
         allow read: if isOperational(messId);
         allow write: if false;
@@ -205,6 +215,11 @@ service cloud.firestore {
         }
 
         match /fundTargetVersions/{versionId} {
+          allow read: if isActiveMember(messId) || isSuperAdmin();
+          allow write: if false;
+        }
+
+        match /settlementMatrix/{docId} {
           allow read: if isActiveMember(messId) || isSuperAdmin();
           allow write: if false;
         }

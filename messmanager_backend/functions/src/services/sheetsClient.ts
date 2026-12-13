@@ -16,6 +16,11 @@ export interface SheetsTransport {
     keyValue: string,
     row: CellValue[],
   ): Promise<void>;
+  replaceSheetValues?(
+    spreadsheetId: string,
+    sheetName: string,
+    rows: CellValue[][],
+  ): Promise<void>;
 }
 
 const SHEETS_API_BASE = 'https://sheets.googleapis.com/v4/spreadsheets';
@@ -201,6 +206,35 @@ export class GoogleSheetsApiTransport implements SheetsTransport {
       throw new Error(`Sheets upsertRow failed (${updateRes.status}): ${await updateRes.text()}`);
     }
   }
+
+  async replaceSheetValues(
+    spreadsheetId: string,
+    sheetName: string,
+    rows: CellValue[][],
+  ): Promise<void> {
+    if (rows.length === 0) return;
+    const token = await getGoogleAccessToken();
+    const clearRange = encodeURIComponent(`${sheetName}!A1:Z500`);
+    await fetch(`${SHEETS_API_BASE}/${encodeURIComponent(spreadsheetId)}/values/${clearRange}:clear`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: '{}',
+    });
+
+    const writeRange = encodeURIComponent(`${sheetName}!A1`);
+    const writeUrl = `${SHEETS_API_BASE}/${encodeURIComponent(spreadsheetId)}/values/${writeRange}?valueInputOption=USER_ENTERED`;
+    const res = await fetch(writeUrl, {
+      method: 'PUT',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ values: rows }),
+    });
+    if (!res.ok) {
+      throw new Error(`Sheets replaceSheetValues failed (${res.status}): ${await res.text()}`);
+    }
+  }
 }
 
 /** Webhook transport posting row payloads to a deployed Google Apps Script web app. */
@@ -228,6 +262,14 @@ export class AppsScriptWebhookTransport implements SheetsTransport {
     row: CellValue[],
   ): Promise<void> {
     await this.post({ action: 'upsert', spreadsheetId, sheetName, headers, keyValue, rows: [row] });
+  }
+
+  async replaceSheetValues(
+    spreadsheetId: string,
+    sheetName: string,
+    rows: CellValue[][],
+  ): Promise<void> {
+    await this.post({ action: 'replace', spreadsheetId, sheetName, headers: rows[0] ?? [], rows });
   }
 
   private async post(payload: Record<string, unknown>): Promise<void> {

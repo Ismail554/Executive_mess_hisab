@@ -179,7 +179,8 @@
     "personal_part": "ব্যক্তিগত অংশ (টাকা)",
     "advance_outstanding": "বকেয়া সমন্বয়",
     "carry_forward": "ক্যারি-ফরওয়ার্ড (ডিফল্ট)",
-    "request_refund": "রিফান্ড আবেদন"
+    "request_refund": "রিফান্ড আবেদন",
+    "co_buyers": "যৌথ বাজারকারী (কমা দিয়ে আলাদা করুন)"
   },
   "bills": {
     "title": "বিল ও হাউজিং",
@@ -188,7 +189,40 @@
     "due_date": "শেষ তারিখ",
     "settled": "পরিশোধিত",
     "unpaid": "বকেয়া",
-    "pay_housing": "হাউজিং পেমেন্ট জমা দিন"
+    "pay_housing": "হাউজিং পেমেন্ট জমা দিন",
+    "seat_rent": "সিট ভাড়া",
+    "gas": "গ্যাস",
+    "internet": "ইন্টারনেট",
+    "electricity": "বিদ্যুৎ",
+    "khala": "খালা বিল",
+    "utility_total": "মোট ইউটিলিটি",
+    "security_deposit": "(U) জামানত"
+  },
+  "settlement": {
+    "title": "মাসিক হিসাব শীট",
+    "short_label": "শীট",
+    "tab_foods": "খাবার ও মিল",
+    "tab_housing": "ভাড়া ও বিল",
+    "tab_events": "ইভেন্ট ও এক্সিট",
+    "total_taka": "মোট টাকা",
+    "total_bazar": "মোট বাজার",
+    "cash_in_hand": "হাতে নগদ",
+    "meal_rate": "মিল রেট",
+    "pay": "জমা",
+    "meals_col": "মিল",
+    "cost": "খরচ",
+    "mess_housing_totals": "মেস ভাড়া ও ইউটিলিটি মোট",
+    "grand_total": "সর্বমোট",
+    "mill_adv": "মিল অগ্রিম",
+    "special_events": "বিশেষ ইভেন্ট ও পার্টি ফান্ড",
+    "add_special_event": "নতুন ইভেন্ট যোগ করুন",
+    "event_title": "ইভেন্টের নাম (যেমন: হাঁস পার্টি)",
+    "collected": "সংগ্রহ",
+    "expense": "খরচ",
+    "event_balance": "অবশিষ্ট",
+    "exited_members": "বিদায় নেওয়া সদস্য (X) নিষ্পত্তি",
+    "return_deposit": "ফেরতযোগ্য (U)",
+    "total_dues": "মোট বকেয়া"
   },
   "more": {
     "title": "আরও",

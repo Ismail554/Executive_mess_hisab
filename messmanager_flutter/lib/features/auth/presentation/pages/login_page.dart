@@ -148,7 +148,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                         SizedBox(width: 8.w),
                         Expanded(
                           child: OutlinedButton(
-                            onPressed: () => _fillDemo('rahim@mess.local'),
+                            onPressed: () => _fillDemo('farhan@mess.local'),
                             child: Text('auth.demo_member'.tr()),
                           ),
                         ),

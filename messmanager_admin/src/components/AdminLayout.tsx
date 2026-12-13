@@ -9,11 +9,13 @@ import {
   Download,
   LogOut,
   Building2,
+  Calculator,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 const navItems = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
+  { to: '/settlement', label: 'Settlement & Bills', icon: Calculator },
   { to: '/provision', label: 'Create Account', icon: UserPlus },
   { to: '/members', label: 'Members & RBAC', icon: Users },
   { to: '/policies', label: 'Policies', icon: FileCheck2 },

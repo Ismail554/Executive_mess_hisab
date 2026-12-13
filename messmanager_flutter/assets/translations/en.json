@@ -179,7 +179,8 @@
     "personal_part": "Personal Portion (BDT)",
     "advance_outstanding": "Outstanding",
     "carry_forward": "Carry Forward (Default)",
-    "request_refund": "Request Refund"
+    "request_refund": "Request Refund",
+    "co_buyers": "Co-buyers (comma-separated, optional)"
   },
   "bills": {
     "title": "Bills & Housing",
@@ -188,7 +189,40 @@
     "due_date": "Due",
     "settled": "Settled",
     "unpaid": "Due",
-    "pay_housing": "Submit Housing Payment"
+    "pay_housing": "Submit Housing Payment",
+    "seat_rent": "Seat Rent",
+    "gas": "Gas",
+    "internet": "Internet",
+    "electricity": "Electricity",
+    "khala": "Khala / Aunt",
+    "utility_total": "Utility Total",
+    "security_deposit": "(U) Deposit"
+  },
+  "settlement": {
+    "title": "Monthly Settlement Sheet",
+    "short_label": "Sheet",
+    "tab_foods": "Food & Meals",
+    "tab_housing": "Rent & Utils",
+    "tab_events": "Events & Exits",
+    "total_taka": "Total Taka",
+    "total_bazar": "Total Bazar",
+    "cash_in_hand": "Cash In Hand",
+    "meal_rate": "Meal Rate",
+    "pay": "Paid",
+    "meals_col": "Meals",
+    "cost": "Cost",
+    "mess_housing_totals": "Mess Housing & Utility Totals",
+    "grand_total": "Total",
+    "mill_adv": "Mill ADV",
+    "special_events": "Special Events / Party Pools",
+    "add_special_event": "New Special Event",
+    "event_title": "Event Title (e.g. Duck Party)",
+    "collected": "Collected",
+    "expense": "Expense",
+    "event_balance": "Balance",
+    "exited_members": "Exited Members (X) Settlement",
+    "return_deposit": "Returnable (U)",
+    "total_dues": "Total Dues"
   },
   "more": {
     "title": "More",

@@ -9,6 +9,10 @@ export const ProvisionAccountPage: React.FC = () => {
   const [password, setPassword] = useState('password123');
   const [displayName, setDisplayName] = useState('');
   const [phone, setPhone] = useState('');
+  const [memberCode, setMemberCode] = useState('');
+  const [seatRentBdt, setSeatRentBdt] = useState('3450');
+  const [securityDepositBdt, setSecurityDepositBdt] = useState('2500');
+  const [foodMinBdt, setFoodMinBdt] = useState('2500');
 
   // Separated V4 resident eligibility vs operational privileges
   const [isResident, setIsResident] = useState(true);
@@ -28,6 +32,8 @@ export const ProvisionAccountPage: React.FC = () => {
   const [newMessName, setNewMessName] = useState('');
   const [initialCycleId, setInitialCycleId] = useState('2027-01');
   const [cycleLabel, setCycleLabel] = useState('January 2027');
+  const [startDateIso, setStartDateIso] = useState('2026-12-11');
+  const [endDateIso, setEndDateIso] = useState('2027-01-10');
 
   const handleProvision = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,6 +49,10 @@ export const ProvisionAccountPage: React.FC = () => {
           password,
           displayName,
           phone,
+          memberCode,
+          defaultSeatRentPoisha: Math.round((Number(seatRentBdt) || 0) * 100),
+          securityDepositPoisha: Math.round((Number(securityDepositBdt) || 0) * 100),
+          foodMinimumPoisha: Math.round((Number(foodMinBdt) || 0) * 100),
           isResident,
           isMealEligible,
           isBillEligible,
@@ -56,6 +66,7 @@ export const ProvisionAccountPage: React.FC = () => {
       setEmail('');
       setDisplayName('');
       setPhone('');
+      setMemberCode('');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to provision account.');
     } finally {
@@ -74,6 +85,8 @@ export const ProvisionAccountPage: React.FC = () => {
         messName: newMessName,
         initialCycleId,
         cycleLabel,
+        startDateIso,
+        endDateIso,
       });
       setActiveMessId(cleanId);
       setMessage(`Created mess "${newMessName}" (${cleanId}) with open cycle ${initialCycleId}.`);
@@ -150,6 +163,45 @@ export const ProvisionAccountPage: React.FC = () => {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="01711000000"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold text-slate-700 mb-1">Member Code (EH-00X)</label>
+            <input
+              value={memberCode}
+              onChange={(e) => setMemberCode(e.target.value)}
+              placeholder="e.g. EH-010"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold text-slate-700 mb-1">Default Seat Rent (BDT)</label>
+            <input
+              type="number"
+              min={0}
+              value={seatRentBdt}
+              onChange={(e) => setSeatRentBdt(e.target.value)}
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold text-slate-700 mb-1">Security Deposit (U) Paid (BDT)</label>
+            <input
+              type="number"
+              min={0}
+              value={securityDepositBdt}
+              onChange={(e) => setSecurityDepositBdt(e.target.value)}
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold text-slate-700 mb-1">Food Minimum (BDT)</label>
+            <input
+              type="number"
+              min={0}
+              value={foodMinBdt}
+              onChange={(e) => setFoodMinBdt(e.target.value)}
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
@@ -234,6 +286,20 @@ export const ProvisionAccountPage: React.FC = () => {
             value={cycleLabel}
             onChange={(e) => setCycleLabel(e.target.value)}
             placeholder="Cycle Label"
+            className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          />
+          <input
+            type="date"
+            value={startDateIso}
+            onChange={(e) => setStartDateIso(e.target.value)}
+            aria-label="Cycle Start Date"
+            className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          />
+          <input
+            type="date"
+            value={endDateIso}
+            onChange={(e) => setEndDateIso(e.target.value)}
+            aria-label="Cycle End Date"
             className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
           />
         </div>

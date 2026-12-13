@@ -29,6 +29,18 @@ function doPost(e) {
 
     if (payload.action === 'upsert' && payload.keyValue) {
       upsertRow_(sheet, String(payload.keyValue), (payload.rows && payload.rows[0]) || []);
+    } else if (payload.action === 'replace' && payload.rows && payload.rows.length > 0) {
+      sheet.clearContents();
+      var maxCols = 1;
+      for (var c = 0; c < payload.rows.length; c++) {
+        if (payload.rows[c].length > maxCols) maxCols = payload.rows[c].length;
+      }
+      var normalized = payload.rows.map(function (r) {
+        var copy = r.slice();
+        while (copy.length < maxCols) copy.push('');
+        return copy;
+      });
+      sheet.getRange(1, 1, normalized.length, maxCols).setValues(normalized);
     } else if (payload.rows && payload.rows.length > 0) {
       appendRows_(sheet, payload.rows);
     }

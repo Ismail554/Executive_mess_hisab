@@ -33,6 +33,7 @@ const bazarSubmitSchema = baseCommandSchema.extend({
   advanceAllocatedPoisha: nonNegativePoishaSchema.optional().default(0),
   personalCreditPoisha: nonNegativePoishaSchema.optional().default(0),
   purchaseDateIso: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  coBuyers: z.array(z.string().trim().min(1)).optional().default([]),
   notes: z.string().optional().default(''),
 });
 
@@ -189,6 +190,7 @@ export const submitBazarInvoice = onCall(async (request) => {
       advanceAllocatedPoisha: computedAdv,
       personalCreditPoisha: computedPer,
       purchaseDateIso: data.purchaseDateIso,
+      coBuyers: data.coBuyers,
       notes: data.notes,
       revisions: [],
       submittedAtUtc: new Date().toISOString(),
@@ -367,13 +369,20 @@ export const reviewBazarInvoice = onCall(async (request) => {
       { merge: true },
     );
 
+    const coBuyers = Array.isArray(sub.coBuyers)
+      ? sub.coBuyers.map((item) => String(item).trim()).filter(Boolean)
+      : [];
+    const buyerNames = [String(sub.memberName ?? '').trim(), ...coBuyers].filter(Boolean);
+    const uniqueBuyerNames = Array.from(new Set(buyerNames));
+
     tx.set(db().doc(`messes/${data.messId}/sharedBazarViews/${data.submissionId}`), {
       id: data.submissionId,
       messId: data.messId,
       summaryTitle: sub.title ?? 'Bazar',
       approvedTotalPoisha: approvedTotal,
       purchaseDateIso: sub.purchaseDateIso ?? nowIso.slice(0, 10),
-      buyerDisplayName: '',
+      buyerDisplayName: uniqueBuyerNames.join(', '),
+      updatedAtUtc: nowIso,
     });
 
     if (perPortion > 0) {
