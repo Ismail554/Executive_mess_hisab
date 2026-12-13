@@ -120,6 +120,16 @@ service cloud.firestore {
         allow write: if false;
       }
 
+      match /integrations/{integrationId} {
+        allow read: if isOperational(messId);
+        allow write: if false;
+      }
+
+      match /sheetsSyncLogs/{logId} {
+        allow read: if isOperational(messId);
+        allow write: if false;
+      }
+
       match /notices/{noticeId} {
         allow read: if isActiveMember(messId) || isSuperAdmin();
         allow write: if false;

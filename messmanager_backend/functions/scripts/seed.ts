@@ -202,6 +202,25 @@ async function seed(): Promise<void> {
     scheduleLabel: 'Sunday & Wednesday',
   });
 
+  await db.doc(`messes/${messId}/integrations/googleSheets`).set({
+    enabled: true,
+    spreadsheetId: '17O_30Du9BgU-sKme6GfUNMmxYfY4aot100W9x95Rmr0',
+    transport: 'sheetsApi',
+    webhookUrl: '',
+    streams: {
+      auditEvents: true,
+      journals: true,
+      meals: true,
+      billsAndBazar: true,
+      memberBalances: true,
+    },
+    syncedCount: 5,
+    lastSyncedAtUtc: nowIso,
+    lastError: null,
+    updatedAtUtc: nowIso,
+    updatedBy: 'u_superadmin',
+  });
+
   console.log('Seeded Executive Mess Hisab emulator data (including Super Admin u_superadmin) for mess:', messId);
 }
 

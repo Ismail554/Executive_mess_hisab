@@ -29,3 +29,12 @@ export {
   createPolicyVersion,
   acknowledgeFinancialAlert,
 } from './callables/admin';
+export { configureGoogleSheetsSync, triggerGoogleSheetsBackfill } from './callables/sheetsSync';
+export {
+  onAuditEventCreatedForSheets,
+  onJournalCreatedForSheets,
+  onMealOrderWrittenForSheets,
+  onBillCreatedForSheets,
+  onSharedBazarWrittenForSheets,
+  onMemberViewWrittenForSheets,
+} from './triggers/sheetsSyncTriggers';

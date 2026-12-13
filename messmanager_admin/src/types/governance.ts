@@ -77,3 +77,24 @@ export interface SharedBazarItem {
   purchaseDateIso: string;
   buyerDisplayName: string;
 }
+
+export interface GoogleSheetsSyncStreams {
+  auditEvents: boolean;
+  journals: boolean;
+  meals: boolean;
+  billsAndBazar: boolean;
+  memberBalances: boolean;
+}
+
+export interface GoogleSheetsSyncConfig {
+  enabled: boolean;
+  spreadsheetId: string;
+  transport: 'sheetsApi' | 'appsScriptWebhook';
+  webhookUrl?: string;
+  streams: GoogleSheetsSyncStreams;
+  syncedCount?: number;
+  lastSyncedAtUtc?: string;
+  lastError?: string | null;
+  updatedAtUtc?: string;
+  updatedBy?: string;
+}

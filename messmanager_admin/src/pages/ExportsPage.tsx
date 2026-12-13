@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { collection, getDocs } from 'firebase/firestore';
 import { Download } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { GoogleSheetsSyncCard } from '../components/GoogleSheetsSyncCard';
 import { buildSafeCsv } from '../lib/bdtFormat';
 import { db } from '../lib/firebase';
 import { AuditEvent, MessMembership, SharedBazarItem } from '../types/governance';
@@ -92,6 +93,8 @@ export const ExportsPage: React.FC = () => {
           {errorMsg}
         </div>
       )}
+
+      <GoogleSheetsSyncCard />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <button

@@ -206,10 +206,11 @@ describe('Admin Web App live Firebase Emulator E2E', () => {
     }
   }, 20000);
 
-  it('renders all 3 CSV export cards cleanly on ExportsPage', async () => {
+  it('renders all 3 CSV export cards and Google Sheets Live Sync on ExportsPage', async () => {
     render(<TestAdminApp initialEntries={['/exports']} />);
 
     expect(await screen.findByText('Governance Data Exports', {}, { timeout: 15000 })).toBeTruthy();
+    expect(screen.getByText('Google Sheets Live Sync')).toBeTruthy();
     expect(screen.getByText('Memberships CSV')).toBeTruthy();
     expect(screen.getByText('Audit Events CSV')).toBeTruthy();
     expect(screen.getByText('Shared Bazar CSV')).toBeTruthy();
