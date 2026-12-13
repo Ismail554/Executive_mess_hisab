@@ -16,7 +16,7 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyDemoExecutiveMessHisabWebKey000000',
+    apiKey: 'AIzaSyDemoExecMessHisabWebKey0000000001',
     appId: '1:100000000000:web:0000000000000000000000',
     messagingSenderId: '100000000000',
     projectId: 'demo-executive-mess-hisab',
@@ -25,7 +25,7 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyDemoExecutiveMessHisabAndroidKey000',
+    apiKey: 'AIzaSyDemoExecMessHisabAndKey0000000001',
     appId: '1:100000000000:android:0000000000000000000000',
     messagingSenderId: '100000000000',
     projectId: 'demo-executive-mess-hisab',
@@ -33,20 +33,20 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyDemoExecutiveMessHisabIosKey000000',
+    apiKey: 'AIzaSyDemoExecMessHisabIosKey0000000001',
     appId: '1:100000000000:ios:0000000000000000000000',
     messagingSenderId: '100000000000',
     projectId: 'demo-executive-mess-hisab',
     storageBucket: 'demo-executive-mess-hisab.firebasestorage.app',
-    iosBundleId: 'com.messmanager.executiveMessHisab',
+    iosBundleId: 'com.example.messmanager',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyDemoExecutiveMessHisabMacKey000000',
+    apiKey: 'AIzaSyDemoExecMessHisabMacKey0000000001',
     appId: '1:100000000000:ios:0000000000000000000000',
     messagingSenderId: '100000000000',
     projectId: 'demo-executive-mess-hisab',
     storageBucket: 'demo-executive-mess-hisab.firebasestorage.app',
-    iosBundleId: 'com.messmanager.executiveMessHisab',
+    iosBundleId: 'com.example.messmanager',
   );
 }

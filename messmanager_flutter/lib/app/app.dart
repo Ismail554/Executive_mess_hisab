@@ -53,7 +53,10 @@ class _ExecutiveMessHisabAppState extends ConsumerState<ExecutiveMessHisabApp> {
           themeMode: themeMode,
           themeAnimationDuration: Motion.of(context, Motion.slow),
           themeAnimationCurve: Motion.standard,
-          localizationsDelegates: context.localizationDelegates,
+          localizationsDelegates: [
+            ...GlobalMaterialLocalizations.delegates,
+            ...context.localizationDelegates,
+          ],
           supportedLocales: context.supportedLocales,
           locale: locale,
         );
