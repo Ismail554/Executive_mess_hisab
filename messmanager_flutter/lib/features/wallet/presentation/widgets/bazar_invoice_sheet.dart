@@ -4,13 +4,15 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/domain/mess_enums.dart';
 import '../../../../core/formatting/bdt_money_formatter.dart';
+import '../../../../core/motion/motion.dart';
 import '../../../../core/utils/snackbar_service.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_text_field.dart';
+import '../../../home/presentation/state/home_notifier.dart';
 import '../state/wallet_notifier.dart';
 
-/// Bottom sheet for submitting personal, advance, or mixed bazar invoices.
+/// Bottom sheet for creating personal, advance, or mixed bazar invoices with item presets.
 class BazarInvoiceSheet extends ConsumerStatefulWidget {
   const BazarInvoiceSheet({super.key});
 
@@ -19,6 +21,13 @@ class BazarInvoiceSheet extends ConsumerStatefulWidget {
 }
 
 class _BazarInvoiceSheetState extends ConsumerState<BazarInvoiceSheet> {
+  static const _presetKeys = [
+    'wallet.preset_daily',
+    'wallet.preset_rice_oil',
+    'wallet.preset_fish_meat',
+    'wallet.preset_veggies',
+  ];
+
   final _formKey = GlobalKey<FormState>();
   final _titleCtrl = TextEditingController();
   final _amountCtrl = TextEditingController();
@@ -50,11 +59,16 @@ class _BazarInvoiceSheetState extends ConsumerState<BazarInvoiceSheet> {
       return;
     }
 
+    final openAdvances = ref.read(walletProvider).advances.where((a) => a.outstandingPoisha > 0).toList();
+    final effectiveAdvanceId = _source == FundingSourceType.personal
+        ? null
+        : (_selectedAdvanceId ?? (openAdvances.isNotEmpty ? openAdvances.first.id : null));
+
     final err = await ref.read(walletProvider.notifier).submitBazar(
           title: _titleCtrl.text.trim(),
           originalAmountPoisha: totalPoisha,
           fundingSource: _source,
-          advanceId: _selectedAdvanceId,
+          advanceId: effectiveAdvanceId,
           advanceAllocatedPoisha: advPoisha,
           personalCreditPoisha: perPoisha,
         );
@@ -63,6 +77,7 @@ class _BazarInvoiceSheetState extends ConsumerState<BazarInvoiceSheet> {
       SnackbarService.showError(context, err.tr());
       return;
     }
+    ref.read(homeProvider.notifier).refresh();
     Navigator.of(context).pop();
     SnackbarService.showSuccess(context, 'common.submitted_success'.tr());
   }
@@ -72,6 +87,7 @@ class _BazarInvoiceSheetState extends ConsumerState<BazarInvoiceSheet> {
     final isSubmitting = ref.watch(walletProvider.select((s) => s.isSubmitting));
     final advances = ref.watch(walletProvider.select((s) => s.advances));
     final openAdvances = advances.where((a) => a.outstandingPoisha > 0).toList();
+    final theme = Theme.of(context);
 
     return Padding(
       padding: EdgeInsets.fromLTRB(20.r, 20.r, 20.r, MediaQuery.viewInsetsOf(context).bottom + 20.r),
@@ -82,8 +98,25 @@ class _BazarInvoiceSheetState extends ConsumerState<BazarInvoiceSheet> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('wallet.submit_bazar'.tr(), style: Theme.of(context).textTheme.titleLarge),
-              SizedBox(height: 16.h),
+              Text('wallet.create_invoice'.tr(), style: theme.textTheme.titleLarge),
+              SizedBox(height: 12.h),
+              Text('wallet.bazar_presets'.tr(), style: theme.textTheme.labelMedium),
+              SizedBox(height: 6.h),
+              Wrap(
+                spacing: 8.w,
+                runSpacing: 6.h,
+                children: [
+                  for (final key in _presetKeys)
+                    ActionChip(
+                      label: Text(key.tr()),
+                      onPressed: () {
+                        Haptics.selection();
+                        _titleCtrl.text = key.tr();
+                      },
+                    ),
+                ],
+              ),
+              SizedBox(height: 12.h),
               AppTextField(
                 controller: _titleCtrl,
                 labelText: 'wallet.bazar_title'.tr(),
@@ -113,7 +146,12 @@ class _BazarInvoiceSheetState extends ConsumerState<BazarInvoiceSheet> {
                   initialValue: _selectedAdvanceId ?? openAdvances.first.id,
                   decoration: InputDecoration(labelText: 'wallet.bazar_advances'.tr()),
                   items: openAdvances
-                      .map((a) => DropdownMenuItem(value: a.id, child: Text('${a.id} (${BdtMoneyFormatter.formatMinor(a.outstandingPoisha, banglaDigits: false)})')))
+                      .map(
+                        (a) => DropdownMenuItem(
+                          value: a.id,
+                          child: Text('${a.id} (${BdtMoneyFormatter.formatMinor(a.outstandingPoisha, banglaDigits: false)})'),
+                        ),
+                      )
                       .toList(),
                   onChanged: (v) => setState(() => _selectedAdvanceId = v),
                 ),

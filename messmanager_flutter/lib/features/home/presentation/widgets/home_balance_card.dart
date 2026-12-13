@@ -17,6 +17,8 @@ class HomeBalanceCard extends StatelessWidget {
     required this.fundType,
     this.subtitle,
     this.isFeaturedHero = false,
+    this.actionLabel,
+    this.onAction,
   });
 
   final String title;
@@ -24,6 +26,8 @@ class HomeBalanceCard extends StatelessWidget {
   final FundType fundType;
   final String? subtitle;
   final bool isFeaturedHero;
+  final String? actionLabel;
+  final VoidCallback? onAction;
 
   @override
   Widget build(BuildContext context) {
@@ -86,11 +90,22 @@ class HomeBalanceCard extends StatelessWidget {
             ],
           ),
           SizedBox(height: 8.h),
-          CountUpText(
-            value: amountPoisha.toDouble(),
-            from: 0,
-            format: (v) => BdtMoneyFormatter.formatMinor(v.round(), banglaDigits: isBangla),
-            style: theme.textTheme.headlineSmall,
+          Row(
+            children: [
+              Expanded(
+                child: CountUpText(
+                  value: amountPoisha.toDouble(),
+                  from: 0,
+                  format: (v) => BdtMoneyFormatter.formatMinor(v.round(), banglaDigits: isBangla),
+                  style: theme.textTheme.headlineSmall,
+                ),
+              ),
+              if (actionLabel != null && onAction != null)
+                FilledButton.tonal(
+                  onPressed: onAction,
+                  child: Text(actionLabel!),
+                ),
+            ],
           ),
           if (subtitle != null) ...[
             SizedBox(height: 4.h),

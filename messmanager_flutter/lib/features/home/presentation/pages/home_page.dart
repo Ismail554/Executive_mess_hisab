@@ -1,9 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import '../../../../app/router/app_routes.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/domain/mess_enums.dart';
 import '../../../../core/extensions/context_extensions.dart';
@@ -16,12 +14,16 @@ import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/app_empty_state.dart';
 import '../../../../core/widgets/app_error_state.dart';
 import '../../../../core/widgets/app_offline_banner.dart';
+import '../../../auth/presentation/state/auth_notifier.dart';
+import '../../../bills/presentation/widgets/housing_payment_sheet.dart';
 import '../state/home_notifier.dart';
 import '../widgets/home_balance_card.dart';
+import '../widgets/home_quick_actions.dart';
 import '../widgets/home_shimmer.dart';
+import '../widgets/money_status_card.dart';
 import '../widgets/quick_meal_card.dart';
 
-/// Member Home tab with staggered entrances, hero Meal balance, and [StateSwitcher].
+/// Member Home tab with money status, hero balance, quick actions, and meal toggles.
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
 
@@ -31,6 +33,7 @@ class HomePage extends ConsumerWidget {
     final snapshot = ref.watch(homeProvider.select((s) => s.snapshot));
     final errorKey = ref.watch(homeProvider.select((s) => s.errorKey));
     final isOffline = ref.watch(homeProvider.select((s) => s.isOffline));
+    final membership = ref.watch(authProvider.select((s) => s.membership));
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final bottomPad = GlassNavBar.reservedHeight(context);
 
@@ -88,11 +91,11 @@ class HomePage extends ConsumerWidget {
                     ),
                     SizedBox(height: 12.h),
                   ],
-                  const Entrance(index: 1, child: QuickMealCard()),
-                  SizedBox(height: 12.h),
                   if (snapshot != null) ...[
+                    Entrance(index: 0, child: MoneyStatusCard(snapshot: snapshot, membership: membership)),
+                    SizedBox(height: 12.h),
                     Entrance(
-                      index: 2,
+                      index: 1,
                       child: HomeBalanceCard(
                         title: 'home.estimated_available'.tr(),
                         amountPoisha: snapshot.estimatedAvailableMealPoisha,
@@ -104,17 +107,39 @@ class HomePage extends ConsumerWidget {
                     ),
                     SizedBox(height: 12.h),
                     Entrance(
-                      index: 3,
+                      index: 2,
+                      child: HomeQuickActions(
+                        housingDuePoisha: snapshot.housingDuePoisha,
+                        isManager: membership?.hasOperationalWorkspace ?? false,
+                      ),
+                    ),
+                    SizedBox(height: 12.h),
+                  ],
+                  const Entrance(index: 3, child: QuickMealCard()),
+                  if (snapshot != null) ...[
+                    SizedBox(height: 12.h),
+                    Entrance(
+                      index: 4,
                       child: HomeBalanceCard(
                         title: 'home.housing_due'.tr(),
                         amountPoisha: snapshot.housingDuePoisha,
                         fundType: FundType.housing,
                         subtitle: 'funds.separate_note'.tr(),
+                        actionLabel: snapshot.housingDuePoisha > 0 ? 'home.action_pay_due'.tr() : null,
+                        onAction: snapshot.housingDuePoisha > 0
+                            ? () {
+                                Haptics.tap();
+                                showAppSheet<void>(
+                                  context: context,
+                                  builder: (_) => HousingPaymentSheet(suggestedPoisha: snapshot.housingDuePoisha),
+                                );
+                              }
+                            : null,
                       ),
                     ),
                     SizedBox(height: 12.h),
                     Entrance(
-                      index: 4,
+                      index: 5,
                       child: AppCard(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -134,35 +159,6 @@ class HomePage extends ConsumerWidget {
                             ],
                           ],
                         ),
-                      ),
-                    ),
-                    SizedBox(height: 12.h),
-                    Entrance(
-                      index: 5,
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: OutlinedButton.icon(
-                              onPressed: () {
-                                Haptics.tap();
-                                context.go(AppRoutes.wallet);
-                              },
-                              icon: const Icon(Icons.add_card_outlined),
-                              label: Text('wallet.deposit_topup'.tr(), overflow: TextOverflow.ellipsis),
-                            ),
-                          ),
-                          SizedBox(width: 8.w),
-                          Expanded(
-                            child: OutlinedButton.icon(
-                              onPressed: () {
-                                Haptics.tap();
-                                context.go(AppRoutes.bills);
-                              },
-                              icon: const Icon(Icons.receipt_long_outlined),
-                              label: Text('nav.bills'.tr(), overflow: TextOverflow.ellipsis),
-                            ),
-                          ),
-                        ],
                       ),
                     ),
                   ],

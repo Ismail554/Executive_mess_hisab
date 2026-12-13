@@ -34,6 +34,11 @@ class MealsPage extends ConsumerWidget {
 
     final todayIso = _isoOffset(0);
     final tomorrowIso = _isoOffset(1);
+    final dayAfterIso = _isoOffset(2);
+    final dayOrders = orders.where((o) => o.dateIso == selectedDate && o.status != MealOrderStatus.cancelled && o.weightUnits > 0);
+    final activeMeals = dayOrders.length;
+    final activeGuests = dayOrders.fold<int>(0, (sum, o) => sum + o.guestCount);
+    final selectedValue = selectedDate == dayAfterIso ? dayAfterIso : (selectedDate == tomorrowIso ? tomorrowIso : todayIso);
 
     return Scaffold(
       appBar: AppBar(title: Text('meals.title'.tr())),
@@ -54,14 +59,22 @@ class MealsPage extends ConsumerWidget {
                     segments: [
                       ButtonSegment(value: todayIso, label: Text('meals.today'.tr())),
                       ButtonSegment(value: tomorrowIso, label: Text('meals.tomorrow'.tr())),
+                      ButtonSegment(value: dayAfterIso, label: Text('meals.day_after'.tr())),
                     ],
-                    selected: <String>{selectedDate == tomorrowIso ? tomorrowIso : todayIso},
+                    selected: <String>{selectedValue},
                     onSelectionChanged: (set) {
                       Haptics.selection();
                       ref.read(mealsProvider.notifier).selectDate(set.first);
                     },
                   ),
-                  SizedBox(height: 16.h),
+                  SizedBox(height: 12.h),
+                  Chip(
+                    avatar: const Icon(Icons.restaurant_menu_rounded, size: 16),
+                    label: Text(
+                      '${'meals.active_summary'.tr()}: ${BanglaNumerals.format(activeMeals, bangla: context.isBangla)} · ${'meals.guests'.tr()}: ${BanglaNumerals.format(activeGuests, bangla: context.isBangla)}',
+                    ),
+                  ),
+                  SizedBox(height: 12.h),
                   for (var i = 0; i < MealSlot.values.length; i++) ...[
                     Entrance(
                       index: i,
@@ -131,7 +144,7 @@ class _MealSlotCard extends StatelessWidget {
                     Text('${'meals.${slot.name}'.tr()} ($weightLabel)', style: context.textTheme.titleMedium),
                     SizedBox(height: 4.h),
                     Text(
-                      order != null ? 'meals.status_${order!.status.name}'.tr() : 'meals.status_cancelled'.tr(),
+                      '${order != null ? 'meals.status_${order!.status.name}'.tr() : 'meals.status_cancelled'.tr()} · ${'meals.cutoff_${slot.name}'.tr()}',
                       style: context.textTheme.bodySmall,
                     ),
                   ],

@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/constants/app_assets.dart';
+import '../../../../core/domain/mess_enums.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/formatting/bdt_money_formatter.dart';
 import '../../../../core/motion/entrance.dart';
@@ -48,8 +49,19 @@ class SubmissionsList extends StatelessWidget {
                       children: [
                         FundBadge(fundType: item.fundType),
                         SizedBox(height: 6.h),
-                        Text(item.type.name, style: context.textTheme.titleMedium),
-                        Text(item.status.name, style: context.textTheme.bodySmall),
+                        Text('wallet.type_${item.type.name}'.tr(), style: context.textTheme.titleMedium),
+                        SizedBox(height: 4.h),
+                        Builder(
+                          builder: (ctx) {
+                            final (bg, fg) = _statusColors(ctx, item.status);
+                            return Chip(
+                              visualDensity: VisualDensity.compact,
+                              backgroundColor: bg,
+                              side: BorderSide.none,
+                              label: Text('wallet.status_${item.status.name}'.tr(), style: ctx.textTheme.labelSmall?.copyWith(color: fg)),
+                            );
+                          },
+                        ),
                       ],
                     ),
                   ),
@@ -67,6 +79,15 @@ class SubmissionsList extends StatelessWidget {
         },
       ),
     );
+  }
+
+  (Color, Color) _statusColors(BuildContext context, SubmissionStatus status) {
+    final s = Theme.of(context).colorScheme;
+    return switch (status) {
+      SubmissionStatus.approved || SubmissionStatus.adjustedApproved => (s.primaryContainer, s.onPrimaryContainer),
+      SubmissionStatus.rejected || SubmissionStatus.reversed => (s.errorContainer, s.onErrorContainer),
+      _ => (s.secondaryContainer, s.onSecondaryContainer),
+    };
   }
 }
 

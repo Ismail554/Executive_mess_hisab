@@ -1,7 +1,9 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:messmanager/core/motion/glass_nav_bar.dart';
+import 'package:messmanager/features/wallet/presentation/widgets/bazar_invoice_sheet.dart';
+import 'package:messmanager/features/wallet/presentation/widgets/deposit_topup_sheet.dart';
 import 'package:messmanager/main.dart' as app;
 
 Future<void> _pumpUntilFound(
@@ -20,7 +22,7 @@ Future<void> _pumpUntilFound(
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('launches on iOS Simulator, signs in, and navigates all 5 tabs', (tester) async {
+  testWidgets('launches on iOS Simulator, signs in, opens quick sheets, toggles meal, and navigates all tabs', (tester) async {
     final originalOnError = FlutterError.onError;
     try {
       await app.main();
@@ -48,8 +50,24 @@ void main() {
       }
 
       await _pumpUntilFound(tester, balanceTitle, timeout: const Duration(seconds: 25));
-      await _pumpUntilFound(tester, find.textContaining('Posted Meal Balance'));
-      expect(find.byType(GlassNavBar), findsOneWidget);
+      await _pumpUntilFound(tester, find.text('Deposit'));
+      expect(find.text('Create Invoice'), findsOneWidget);
+      expect(find.text('Pay Due'), findsWidgets);
+
+      await tester.tap(find.text('Deposit'));
+      await _pumpUntilFound(tester, find.byType(DepositTopupSheet));
+      Navigator.of(tester.element(find.byType(DepositTopupSheet))).pop();
+      await tester.pump(const Duration(milliseconds: 500));
+
+      await tester.tap(find.text('Create Invoice'));
+      await _pumpUntilFound(tester, find.byType(BazarInvoiceSheet));
+      Navigator.of(tester.element(find.byType(BazarInvoiceSheet))).pop();
+      await tester.pump(const Duration(milliseconds: 500));
+
+      await tester.tap(find.text('Tomorrow'));
+      await tester.pump(const Duration(milliseconds: 250));
+      await tester.tap(find.widgetWithText(FilterChip, 'Lunch'));
+      await _pumpUntilFound(tester, find.text('Meal schedule updated.'));
 
       await tester.tap(find.text('Meals'));
       await _pumpUntilFound(tester, find.text('Meal Schedule'));

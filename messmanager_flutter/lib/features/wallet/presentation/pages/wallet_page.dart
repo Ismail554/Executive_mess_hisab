@@ -11,8 +11,9 @@ import '../widgets/bazar_invoice_sheet.dart';
 import '../widgets/deposit_topup_sheet.dart';
 import '../widgets/refund_choice_sheet.dart';
 import '../widgets/wallet_lists.dart';
+import '../widgets/wallet_status_strip.dart';
 
-/// Member Wallet tab with Submissions, Advances, and Sanitized Shared Bazar tabs.
+/// Member Wallet tab with live status strip, action buttons, and activity tabs.
 class WalletPage extends ConsumerWidget {
   const WalletPage({super.key});
 
@@ -39,6 +40,7 @@ class WalletPage extends ConsumerWidget {
         ),
         body: Column(
           children: [
+            const WalletStatusStrip(),
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 4.h),
@@ -53,7 +55,7 @@ class WalletPage extends ConsumerWidget {
                   FilledButton.tonalIcon(
                     onPressed: () => showAppSheet<void>(context: context, builder: (_) => const BazarInvoiceSheet()),
                     icon: const Icon(Icons.shopping_basket_outlined),
-                    label: Text('wallet.submit_bazar'.tr()),
+                    label: Text('wallet.create_invoice'.tr()),
                   ),
                   SizedBox(width: 8.w),
                   OutlinedButton(
