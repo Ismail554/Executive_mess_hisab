@@ -1,7 +1,8 @@
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:material_ui/material_ui.dart';
+import '../motion/motion.dart';
 
-/// Primary action button with loading state and minimum accessible touch target.
+/// Primary action button with loading state, haptics, and accessible touch target.
 class AppButton extends StatelessWidget {
   const AppButton({
     super.key,
@@ -20,7 +21,12 @@ class AppButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final effectivePressed = isLoading ? null : onPressed;
+    final effectivePressed = (isLoading || onPressed == null)
+        ? null
+        : () {
+            Haptics.tap();
+            onPressed!();
+          };
     final child = isLoading
         ? SizedBox(
             height: 18.r,

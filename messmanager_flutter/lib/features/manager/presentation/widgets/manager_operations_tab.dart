@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/domain/mess_enums.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/formatting/bangla_numerals.dart';
+import '../../../../core/motion/page_routes.dart';
 import '../../../../core/utils/snackbar_service.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_card.dart';
@@ -48,9 +49,8 @@ class ManagerOperationsTab extends ConsumerWidget {
         SizedBox(height: 12.h),
         AppButton(
           label: 'manager.issue_advance'.tr(),
-          onPressed: () => showModalBottomSheet<void>(
+          onPressed: () => showAppSheet<void>(
             context: context,
-            isScrollControlled: true,
             builder: (_) => const IssueAdvanceSheet(),
           ),
         ),
@@ -58,9 +58,8 @@ class ManagerOperationsTab extends ConsumerWidget {
         AppButton(
           label: 'manager.record_reconciliation'.tr(),
           isOutlined: true,
-          onPressed: () => showModalBottomSheet<void>(
+          onPressed: () => showAppSheet<void>(
             context: context,
-            isScrollControlled: true,
             builder: (_) => const ReconciliationSheet(),
           ),
         ),

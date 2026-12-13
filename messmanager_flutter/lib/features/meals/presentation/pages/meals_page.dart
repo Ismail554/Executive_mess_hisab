@@ -6,6 +6,7 @@ import '../../../../core/domain/mess_enums.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/formatting/bangla_numerals.dart';
 import '../../../../core/formatting/dhaka_date_formatter.dart';
+import '../../../../core/motion/motion_kit.dart';
 import '../../../../core/state/view_status.dart';
 import '../../../../core/utils/snackbar_service.dart';
 import '../../../../core/widgets/app_card.dart';
@@ -14,7 +15,7 @@ import '../../../../core/widgets/app_shimmer.dart';
 import '../../domain/entities/meal_order.dart';
 import '../state/meals_notifier.dart';
 
-/// Interactive Member Meals tab for toggling Breakfast, Lunch, Dinner and guests.
+/// Interactive Member Meals tab with staggered slot entrances and [RollingText] guest stepper.
 class MealsPage extends ConsumerWidget {
   const MealsPage({super.key});
 
@@ -38,44 +39,54 @@ class MealsPage extends ConsumerWidget {
       appBar: AppBar(title: Text('meals.title'.tr())),
       body: RefreshIndicator(
         onRefresh: () => ref.read(mealsProvider.notifier).load(),
-        child: switch (status) {
-          ViewStatus.initial || ViewStatus.loading => const AppListShimmer(itemCount: 3),
-          ViewStatus.error => AppErrorState(
-              message: (errorKey ?? 'errors.unknown').tr(),
-              onRetry: () => ref.read(mealsProvider.notifier).load(),
-            ),
-          _ => ListView(
-              padding: EdgeInsets.all(16.r),
-              children: [
-                SegmentedButton<String>(
-                  segments: [
-                    ButtonSegment(value: todayIso, label: Text('meals.today'.tr())),
-                    ButtonSegment(value: tomorrowIso, label: Text('meals.tomorrow'.tr())),
-                  ],
-                  selected: <String>{selectedDate == tomorrowIso ? tomorrowIso : todayIso},
-                  onSelectionChanged: (set) => ref.read(mealsProvider.notifier).selectDate(set.first),
-                ),
-                SizedBox(height: 16.h),
-                for (final slot in MealSlot.values) ...[
-                  _MealSlotCard(
-                    slot: slot,
-                    order: _findOrder(orders, selectedDate, slot),
-                    isSubmitting: isSubmitting,
-                    onToggle: (enabled, guests) async {
-                      final err = await ref.read(mealsProvider.notifier).toggleSlot(
-                            slot,
-                            enabled,
-                            guestCount: guests,
-                          );
-                      if (!context.mounted) return;
-                      if (err != null) SnackbarService.showError(context, err.tr());
+        child: StateSwitcher(
+          stateKey: status,
+          child: switch (status) {
+            ViewStatus.initial || ViewStatus.loading => const AppListShimmer(itemCount: 3),
+            ViewStatus.error => AppErrorState(
+                message: (errorKey ?? 'errors.unknown').tr(),
+                onRetry: () => ref.read(mealsProvider.notifier).load(),
+              ),
+            _ => ListView(
+                padding: EdgeInsets.fromLTRB(16.r, 16.r, 16.r, GlassNavBar.reservedHeight(context)),
+                children: [
+                  SegmentedButton<String>(
+                    segments: [
+                      ButtonSegment(value: todayIso, label: Text('meals.today'.tr())),
+                      ButtonSegment(value: tomorrowIso, label: Text('meals.tomorrow'.tr())),
+                    ],
+                    selected: <String>{selectedDate == tomorrowIso ? tomorrowIso : todayIso},
+                    onSelectionChanged: (set) {
+                      Haptics.selection();
+                      ref.read(mealsProvider.notifier).selectDate(set.first);
                     },
                   ),
-                  SizedBox(height: 10.h),
+                  SizedBox(height: 16.h),
+                  for (var i = 0; i < MealSlot.values.length; i++) ...[
+                    Entrance(
+                      index: i,
+                      child: _MealSlotCard(
+                        slot: MealSlot.values[i],
+                        order: _findOrder(orders, selectedDate, MealSlot.values[i]),
+                        isSubmitting: isSubmitting,
+                        onToggle: (enabled, guests) async {
+                          Haptics.selection();
+                          final err = await ref.read(mealsProvider.notifier).toggleSlot(
+                                MealSlot.values[i],
+                                enabled,
+                                guestCount: guests,
+                              );
+                          if (!context.mounted) return;
+                          if (err != null) SnackbarService.showError(context, err.tr());
+                        },
+                      ),
+                    ),
+                    SizedBox(height: 10.h),
+                  ],
                 ],
-              ],
-            ),
-        },
+              ),
+          },
+        ),
       ),
     );
   }
@@ -132,24 +143,35 @@ class _MealSlotCard extends StatelessWidget {
               ),
             ],
           ),
-          if (enabled) ...[
-            const Divider(height: 16),
-            Row(
-              children: [
-                Text('meals.guests'.tr(), style: context.textTheme.bodyMedium),
-                const Spacer(),
-                IconButton(
-                  onPressed: (isSubmitting || isLocked || guests <= 0) ? null : () => onToggle(true, guests - 1),
-                  icon: const Icon(Icons.remove_circle_outline),
-                ),
-                Text(BanglaNumerals.format(guests, bangla: context.isBangla), style: context.textTheme.titleMedium),
-                IconButton(
-                  onPressed: (isSubmitting || isLocked) ? null : () => onToggle(true, guests + 1),
-                  icon: const Icon(Icons.add_circle_outline),
-                ),
-              ],
-            ),
-          ],
+          AnimatedSize(
+            duration: Motion.of(context, Motion.base),
+            curve: Motion.standard,
+            child: enabled
+                ? Column(
+                    children: [
+                      const Divider(height: 16),
+                      Row(
+                        children: [
+                          Text('meals.guests'.tr(), style: context.textTheme.bodyMedium),
+                          const Spacer(),
+                          IconButton(
+                            onPressed: (isSubmitting || isLocked || guests <= 0) ? null : () => onToggle(true, guests - 1),
+                            icon: const Icon(Icons.remove_circle_outline),
+                          ),
+                          RollingText(
+                            BanglaNumerals.format(guests, bangla: context.isBangla),
+                            style: context.textTheme.titleMedium,
+                          ),
+                          IconButton(
+                            onPressed: (isSubmitting || isLocked) ? null : () => onToggle(true, guests + 1),
+                            icon: const Icon(Icons.add_circle_outline),
+                          ),
+                        ],
+                      ),
+                    ],
+                  )
+                : const SizedBox.shrink(),
+          ),
         ],
       ),
     );

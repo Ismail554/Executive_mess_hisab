@@ -3,9 +3,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:material_ui/material_ui.dart';
+import '../core/motion/motion.dart';
 import '../core/providers/core_providers.dart';
 import 'router/app_router.dart';
-import 'theme/app_motion.dart';
 import 'theme/app_theme.dart';
 
 /// Root widget wiring localization, ScreenUtilPlus, cached themes, and GoRouter.
@@ -51,8 +51,8 @@ class _ExecutiveMessHisabAppState extends ConsumerState<ExecutiveMessHisabApp> {
           theme: _lightTheme,
           darkTheme: _darkTheme,
           themeMode: themeMode,
-          themeAnimationDuration: context.motion(AppMotion.slow),
-          themeAnimationCurve: AppMotion.emphasized,
+          themeAnimationDuration: Motion.of(context, Motion.slow),
+          themeAnimationCurve: Motion.standard,
           localizationsDelegates: context.localizationDelegates,
           supportedLocales: context.supportedLocales,
           locale: locale,

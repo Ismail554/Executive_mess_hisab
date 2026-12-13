@@ -4,11 +4,12 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/domain/mess_enums.dart';
 import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/motion/motion.dart';
 import '../../../../core/utils/snackbar_service.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../meals/presentation/state/meals_notifier.dart';
 
-/// One-tap meal toggles displayed on the Home screen.
+/// One-tap meal toggles displayed on the Home screen with tactile selection haptics.
 class QuickMealCard extends ConsumerWidget {
   const QuickMealCard({super.key});
 
@@ -41,6 +42,7 @@ class QuickMealCard extends ConsumerWidget {
                   onSelected: isSubmitting
                       ? null
                       : (selected) async {
+                          Haptics.selection();
                           final err = await ref.read(mealsProvider.notifier).toggleSlot(slot, selected);
                           if (!context.mounted) return;
                           if (err != null) SnackbarService.showError(context, err.tr());

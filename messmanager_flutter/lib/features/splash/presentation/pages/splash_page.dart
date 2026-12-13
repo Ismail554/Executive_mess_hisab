@@ -3,6 +3,8 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../../../app/router/app_routes.dart';
+import '../../../../core/constants/app_assets.dart';
+import '../../../../core/motion/entrance.dart';
 
 /// Branded entry splash screen routing into the Member shell.
 class SplashPage extends StatefulWidget {
@@ -37,19 +39,32 @@ class _SplashPageState extends State<SplashPage> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              CircleAvatar(
-                radius: 36.r,
-                backgroundColor: theme.colorScheme.primaryContainer,
-                child: Icon(
-                  Icons.account_balance_wallet_rounded,
-                  size: 36.r,
-                  color: theme.colorScheme.primary,
+              Entrance(
+                index: 0,
+                scaleFrom: 0.88,
+                child: Hero(
+                  tag: 'brand-emblem',
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(24.r),
+                    child: Image.asset(
+                      AppAssets.appLogo,
+                      width: 88.r,
+                      height: 88.r,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
                 ),
               ),
-              SizedBox(height: 16.h),
-              Text('app_title'.tr(), style: theme.textTheme.headlineSmall, textAlign: TextAlign.center),
+              SizedBox(height: 18.h),
+              Entrance(
+                index: 1,
+                child: Text('app_title'.tr(), style: theme.textTheme.headlineSmall, textAlign: TextAlign.center),
+              ),
               SizedBox(height: 8.h),
-              Text('app_tagline'.tr(), style: theme.textTheme.bodyMedium, textAlign: TextAlign.center),
+              Entrance(
+                index: 2,
+                child: Text('app_tagline'.tr(), style: theme.textTheme.bodyMedium, textAlign: TextAlign.center),
+              ),
             ],
           ),
         ),

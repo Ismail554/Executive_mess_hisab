@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../../../core/motion/motion_kit.dart';
 import '../../../../core/state/view_status.dart';
 import '../../../../core/widgets/app_error_state.dart';
 import '../../../../core/widgets/app_shimmer.dart';
@@ -14,14 +15,6 @@ import '../widgets/wallet_lists.dart';
 /// Member Wallet tab with Submissions, Advances, and Sanitized Shared Bazar tabs.
 class WalletPage extends ConsumerWidget {
   const WalletPage({super.key});
-
-  void _openSheet(BuildContext context, Widget sheet) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      builder: (_) => sheet,
-    );
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -52,39 +45,42 @@ class WalletPage extends ConsumerWidget {
               child: Row(
                 children: [
                   FilledButton.tonalIcon(
-                    onPressed: () => _openSheet(context, const DepositTopupSheet()),
+                    onPressed: () => showAppSheet<void>(context: context, builder: (_) => const DepositTopupSheet()),
                     icon: const Icon(Icons.add_card_outlined),
                     label: Text('wallet.deposit_topup'.tr()),
                   ),
                   SizedBox(width: 8.w),
                   FilledButton.tonalIcon(
-                    onPressed: () => _openSheet(context, const BazarInvoiceSheet()),
+                    onPressed: () => showAppSheet<void>(context: context, builder: (_) => const BazarInvoiceSheet()),
                     icon: const Icon(Icons.shopping_basket_outlined),
                     label: Text('wallet.submit_bazar'.tr()),
                   ),
                   SizedBox(width: 8.w),
                   OutlinedButton(
-                    onPressed: () => _openSheet(context, const RefundChoiceSheet()),
+                    onPressed: () => showAppSheet<void>(context: context, builder: (_) => const RefundChoiceSheet()),
                     child: Text('wallet.refund_choice'.tr()),
                   ),
                 ],
               ),
             ),
             Expanded(
-              child: switch (status) {
-                ViewStatus.initial || ViewStatus.loading => const AppListShimmer(),
-                ViewStatus.error => AppErrorState(
-                    message: (errorKey ?? 'errors.unknown').tr(),
-                    onRetry: () => ref.read(walletProvider.notifier).load(),
-                  ),
-                _ => TabBarView(
-                    children: [
-                      SubmissionsList(items: submissions, onRefresh: () => ref.read(walletProvider.notifier).load()),
-                      AdvancesList(items: advances, onRefresh: () => ref.read(walletProvider.notifier).load()),
-                      SharedBazarList(items: sharedBazar, onRefresh: () => ref.read(walletProvider.notifier).load()),
-                    ],
-                  ),
-              },
+              child: StateSwitcher(
+                stateKey: status,
+                child: switch (status) {
+                  ViewStatus.initial || ViewStatus.loading => const AppListShimmer(),
+                  ViewStatus.error => AppErrorState(
+                      message: (errorKey ?? 'errors.unknown').tr(),
+                      onRetry: () => ref.read(walletProvider.notifier).load(),
+                    ),
+                  _ => TabBarView(
+                      children: [
+                        SubmissionsList(items: submissions, onRefresh: () => ref.read(walletProvider.notifier).load()),
+                        AdvancesList(items: advances, onRefresh: () => ref.read(walletProvider.notifier).load()),
+                        SharedBazarList(items: sharedBazar, onRefresh: () => ref.read(walletProvider.notifier).load()),
+                      ],
+                    ),
+                },
+              ),
             ),
           ],
         ),

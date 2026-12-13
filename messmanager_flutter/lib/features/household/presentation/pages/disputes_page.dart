@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/motion/page_routes.dart';
 import '../../../../core/state/view_status.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/app_empty_state.dart';
@@ -22,9 +23,8 @@ class DisputesPage extends ConsumerWidget {
       appBar: AppBar(title: Text('more.disputes'.tr())),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
-          showModalBottomSheet<void>(
+          showAppSheet<void>(
             context: context,
-            isScrollControlled: true,
             builder: (_) => const CreateDisputeSheet(),
           );
         },

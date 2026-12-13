@@ -3,6 +3,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/formatting/bdt_money_formatter.dart';
+import '../../../../core/motion/page_routes.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/app_empty_state.dart';
 import '../../../../core/widgets/fund_badge.dart';
@@ -39,9 +40,8 @@ class ManagerApprovalsTab extends StatelessWidget {
         itemBuilder: (context, i) {
           final item = submissions[i];
           return AppCard(
-            onTap: () => showModalBottomSheet<void>(
+            onTap: () => showAppSheet<void>(
               context: context,
-              isScrollControlled: true,
               builder: (_) => ReviewSubmissionSheet(submission: item),
             ),
             child: Row(

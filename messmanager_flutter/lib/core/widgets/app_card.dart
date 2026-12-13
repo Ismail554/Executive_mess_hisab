@@ -1,7 +1,8 @@
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:material_ui/material_ui.dart';
+import '../motion/morph_button.dart';
 
-/// Consistent theme-driven surface card with subtle outline.
+/// Theme-driven surface card with subtle outline and [Pressable] feedback when tappable.
 class AppCard extends StatelessWidget {
   const AppCard({
     super.key,
@@ -24,7 +25,7 @@ class AppCard extends StatelessWidget {
       side: BorderSide(color: scheme.outlineVariant),
     );
 
-    return Card(
+    final card = Card(
       elevation: 0,
       color: color ?? scheme.surface,
       shape: shape,
@@ -37,5 +38,7 @@ class AppCard extends StatelessWidget {
         ),
       ),
     );
+
+    return onTap == null ? card : Pressable(onTap: onTap, child: card);
   }
 }

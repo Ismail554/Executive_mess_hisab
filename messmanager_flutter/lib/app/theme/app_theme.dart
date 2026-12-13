@@ -1,6 +1,7 @@
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../core/motion/page_routes.dart';
 import 'app_colors.dart';
 import 'app_dimensions.dart';
 
@@ -77,6 +78,7 @@ abstract final class AppTheme {
       scaffoldBackgroundColor: scaffoldColor,
       textTheme: textTheme,
       dividerColor: scheme.outlineVariant,
+      pageTransitionsTheme: AppPageTransitions.theme(),
       appBarTheme: AppBarTheme(
         backgroundColor: scaffoldColor,
         foregroundColor: scheme.onSurface,

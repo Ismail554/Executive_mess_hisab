@@ -1,8 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../../../core/constants/app_assets.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/formatting/bdt_money_formatter.dart';
+import '../../../../core/motion/entrance.dart';
+import '../../../../core/motion/rolling_number.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/app_empty_state.dart';
 import '../../domain/entities/cycle_financial_summary.dart';
@@ -28,7 +31,7 @@ class ManagerOverviewTab extends StatelessWidget {
       return AppEmptyState(
         title: 'manager.empty_title'.tr(),
         subtitle: 'manager.empty_subtitle'.tr(),
-        icon: Icons.analytics_outlined,
+        svgAsset: AppAssets.emptyManagerSvg,
         onAction: onRefresh,
       );
     }
@@ -38,21 +41,24 @@ class ManagerOverviewTab extends StatelessWidget {
       child: ListView(
         padding: EdgeInsets.all(16.r),
         children: [
-          _MetricCard(label: 'manager.cash_collection'.tr(), amountPoisha: s.netCashCollectionPoisha),
+          Entrance(index: 0, child: _MetricCard(label: 'manager.cash_collection'.tr(), amountPoisha: s.netCashCollectionPoisha)),
           SizedBox(height: 10.h),
-          _MetricCard(label: 'manager.approved_expense'.tr(), amountPoisha: s.approvedBazarExpensePoisha),
+          Entrance(index: 1, child: _MetricCard(label: 'manager.approved_expense'.tr(), amountPoisha: s.approvedBazarExpensePoisha)),
           SizedBox(height: 10.h),
-          _MetricCard(label: 'manager.personal_credits'.tr(), amountPoisha: s.personalBazarCreditsPoisha),
+          Entrance(index: 2, child: _MetricCard(label: 'manager.personal_credits'.tr(), amountPoisha: s.personalBazarCreditsPoisha)),
           SizedBox(height: 10.h),
-          _MetricCard(
-            label: 'manager.collection_gap'.tr(),
-            amountPoisha: s.collectionGapPoisha,
-            subtitle: 'manager.collection_gap_note'.tr(),
+          Entrance(
+            index: 3,
+            child: _MetricCard(
+              label: 'manager.collection_gap'.tr(),
+              amountPoisha: s.collectionGapPoisha,
+              subtitle: 'manager.collection_gap_note'.tr(),
+            ),
           ),
           SizedBox(height: 10.h),
-          _MetricCard(label: 'manager.cash_discrepancy'.tr(), amountPoisha: s.reconciliationDiscrepancyPoisha),
+          Entrance(index: 4, child: _MetricCard(label: 'manager.cash_discrepancy'.tr(), amountPoisha: s.reconciliationDiscrepancyPoisha)),
           SizedBox(height: 10.h),
-          _MetricCard(label: 'manager.outstanding_advances'.tr(), amountPoisha: s.outstandingAdvancesPoisha),
+          Entrance(index: 5, child: _MetricCard(label: 'manager.outstanding_advances'.tr(), amountPoisha: s.outstandingAdvancesPoisha)),
           if (alerts.isNotEmpty) ...[
             SizedBox(height: 16.h),
             Text('manager.alerts'.tr(), style: context.textTheme.titleMedium),
@@ -90,14 +96,17 @@ class _MetricCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isBangla = context.isBangla;
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(label, style: context.textTheme.bodyMedium),
           SizedBox(height: 6.h),
-          Text(
-            BdtMoneyFormatter.formatMinor(amountPoisha, banglaDigits: context.isBangla),
+          CountUpText(
+            value: amountPoisha.toDouble(),
+            from: 0,
+            format: (v) => BdtMoneyFormatter.formatMinor(v.round(), banglaDigits: isBangla),
             style: context.textTheme.titleLarge,
           ),
           if (subtitle != null) ...[

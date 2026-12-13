@@ -2,10 +2,10 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:messmanager/app/app.dart';
 import 'package:messmanager/core/constants/app_constants.dart';
 import 'package:messmanager/core/domain/mess_enums.dart';
+import 'package:messmanager/core/motion/glass_nav_bar.dart';
 import 'package:messmanager/core/providers/core_providers.dart';
 import 'package:messmanager/core/services/connectivity_service.dart';
 import 'package:messmanager/core/utils/result.dart';
@@ -179,7 +179,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 50));
     await tester.pumpAndSettle();
 
-    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.byType(GlassNavBar), findsOneWidget);
     expect(find.textContaining('1,850'), findsOneWidget);
 
     await tester.tap(find.text('Meals'));
