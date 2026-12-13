@@ -1,0 +1,29 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Owner-scoped staging upload path (<= 5MB, images or PDFs only).
+    match /messes/{messId}/receipts/staging/{uid}/{fileName} {
+      allow read: if isSignedIn() && request.auth.uid == uid;
+      allow create: if isSignedIn()
+        && request.auth.uid == uid
+        && request.resource.size <= 5 * 1024 * 1024
+        && (request.resource.contentType.matches('image/.*')
+            || request.resource.contentType == 'application/pdf');
+      allow update, delete: if false;
+    }
+
+    // Finalized receipts are immutable once promoted by Cloud Functions.
+    match /messes/{messId}/receipts/final/{receiptId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+  }
+}

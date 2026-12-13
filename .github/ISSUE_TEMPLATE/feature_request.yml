@@ -1,0 +1,23 @@
+name: Feature Request
+description: Propose a new capability or V4 enhancement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Target Component
+      options:
+        - messmanager_backend
+        - messmanager_admin
+        - messmanager_flutter
+        - Cross-Stack
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Summary & Acceptance Criteria
+      description: Reference the relevant section of docs/executive_mess_hisab_v4.md if applicable.
+    validations:
+      required: true

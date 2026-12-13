@@ -1,0 +1,41 @@
+name: Flutter CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'messmanager_flutter/**'
+      - '.github/workflows/ci-flutter.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'messmanager_flutter/**'
+      - '.github/workflows/ci-flutter.yml'
+
+jobs:
+  analyze-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: messmanager_flutter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+      - name: Verify en/bn translation key parity
+        run: |
+          node -e '
+          const fs = require("fs");
+          const en = JSON.parse(fs.readFileSync("assets/translations/en.json", "utf8"));
+          const bn = JSON.parse(fs.readFileSync("assets/translations/bn.json", "utf8"));
+          const flatten = (o, p = "") => Object.entries(o).flatMap(([k, v]) => typeof v === "object" ? flatten(v, p ? p+"."+k : k) : [p ? p+"."+k : k]);
+          const ek = new Set(flatten(en)), bk = new Set(flatten(bn));
+          const missBn = [...ek].filter(k => !bk.has(k)), missEn = [...bk].filter(k => !ek.has(k));
+          if (missBn.length || missEn.length) { console.error({ missBn, missEn }); process.exit(1); }
+          console.log("Translation parity OK:", ek.size, "keys");
+          '

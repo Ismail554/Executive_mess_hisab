@@ -1,0 +1,94 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:material_ui/material_ui.dart';
+import '../../../../core/state/view_status.dart';
+import '../../../../core/widgets/app_error_state.dart';
+import '../../../../core/widgets/app_shimmer.dart';
+import '../state/wallet_notifier.dart';
+import '../widgets/bazar_invoice_sheet.dart';
+import '../widgets/deposit_topup_sheet.dart';
+import '../widgets/refund_choice_sheet.dart';
+import '../widgets/wallet_lists.dart';
+
+/// Member Wallet tab with Submissions, Advances, and Sanitized Shared Bazar tabs.
+class WalletPage extends ConsumerWidget {
+  const WalletPage({super.key});
+
+  void _openSheet(BuildContext context, Widget sheet) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => sheet,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final status = ref.watch(walletProvider.select((s) => s.status));
+    final submissions = ref.watch(walletProvider.select((s) => s.submissions));
+    final advances = ref.watch(walletProvider.select((s) => s.advances));
+    final sharedBazar = ref.watch(walletProvider.select((s) => s.sharedBazar));
+    final errorKey = ref.watch(walletProvider.select((s) => s.errorKey));
+
+    return DefaultTabController(
+      length: 3,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text('wallet.title'.tr()),
+          bottom: TabBar(
+            tabs: [
+              Tab(text: 'wallet.tab_submissions'.tr()),
+              Tab(text: 'wallet.tab_advances'.tr()),
+              Tab(text: 'wallet.tab_shared_bazar'.tr()),
+            ],
+          ),
+        ),
+        body: Column(
+          children: [
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 4.h),
+              child: Row(
+                children: [
+                  FilledButton.tonalIcon(
+                    onPressed: () => _openSheet(context, const DepositTopupSheet()),
+                    icon: const Icon(Icons.add_card_outlined),
+                    label: Text('wallet.deposit_topup'.tr()),
+                  ),
+                  SizedBox(width: 8.w),
+                  FilledButton.tonalIcon(
+                    onPressed: () => _openSheet(context, const BazarInvoiceSheet()),
+                    icon: const Icon(Icons.shopping_basket_outlined),
+                    label: Text('wallet.submit_bazar'.tr()),
+                  ),
+                  SizedBox(width: 8.w),
+                  OutlinedButton(
+                    onPressed: () => _openSheet(context, const RefundChoiceSheet()),
+                    child: Text('wallet.refund_choice'.tr()),
+                  ),
+                ],
+              ),
+            ),
+            Expanded(
+              child: switch (status) {
+                ViewStatus.initial || ViewStatus.loading => const AppListShimmer(),
+                ViewStatus.error => AppErrorState(
+                    message: (errorKey ?? 'errors.unknown').tr(),
+                    onRetry: () => ref.read(walletProvider.notifier).load(),
+                  ),
+                _ => TabBarView(
+                    children: [
+                      SubmissionsList(items: submissions, onRefresh: () => ref.read(walletProvider.notifier).load()),
+                      AdvancesList(items: advances, onRefresh: () => ref.read(walletProvider.notifier).load()),
+                      SharedBazarList(items: sharedBazar, onRefresh: () => ref.read(walletProvider.notifier).load()),
+                    ],
+                  ),
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

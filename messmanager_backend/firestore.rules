@@ -1,0 +1,206 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny across the entire database.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isSuperAdmin() {
+      return isSignedIn() && (
+        request.auth.token.superAdmin == true ||
+        (exists(/databases/$(database)/documents/platformAdmins/$(request.auth.uid)) &&
+         get(/databases/$(database)/documents/platformAdmins/$(request.auth.uid)).data.isSuperAdmin == true &&
+         get(/databases/$(database)/documents/platformAdmins/$(request.auth.uid)).data.isActive == true)
+      );
+    }
+
+    function membershipPath(messId, uid) {
+      return /databases/$(database)/documents/messes/$(messId)/memberships/$(uid);
+    }
+
+    function hasMembership(messId) {
+      return isSignedIn() && exists(membershipPath(messId, request.auth.uid));
+    }
+
+    function memberData(messId) {
+      return get(membershipPath(messId, request.auth.uid)).data;
+    }
+
+    function isActiveMember(messId) {
+      return hasMembership(messId) && memberData(messId).isActive == true;
+    }
+
+    function isOperational(messId) {
+      return isSuperAdmin() || (isActiveMember(messId) && (
+        memberData(messId).isManager == true ||
+        memberData(messId).isTreasurer == true ||
+        memberData(messId).isAuditor == true
+      ));
+    }
+
+    function isCookOrOperational(messId) {
+      return isOperational(messId) || (isActiveMember(messId) && memberData(messId).isCookView == true);
+    }
+
+    match /platformAdmins/{uid} {
+      allow read: if isSignedIn() && (request.auth.uid == uid || isSuperAdmin());
+      allow write: if false;
+    }
+
+    match /users/{uid} {
+      allow read: if isSignedIn() && (request.auth.uid == uid || isSuperAdmin());
+      allow write: if false;
+    }
+
+    match /messes/{messId} {
+      allow read: if isActiveMember(messId) || isSuperAdmin();
+      allow write: if false;
+
+      match /memberships/{uid} {
+        allow read: if isSuperAdmin() || (isActiveMember(messId) && (request.auth.uid == uid || isOperational(messId)));
+        allow write: if false;
+      }
+
+      match /memberViews/{uid} {
+        allow read: if isSuperAdmin() || (isActiveMember(messId) && (request.auth.uid == uid || isOperational(messId)));
+        allow write: if false;
+      }
+
+      match /policyVersions/{policyId} {
+        allow read: if isActiveMember(messId) || isSuperAdmin();
+        allow write: if false;
+      }
+
+      match /mealPreferences/{uid} {
+        allow read: if isSuperAdmin() || (isActiveMember(messId) && (request.auth.uid == uid || isOperational(messId)));
+        allow write: if false;
+      }
+
+      match /sharedBazarViews/{purchaseId} {
+        allow read: if isActiveMember(messId) || isSuperAdmin();
+        allow write: if false;
+      }
+
+      match /bazarAdvances/{advanceId} {
+        allow read: if isSuperAdmin() || (isActiveMember(messId) && (
+          resource.data.memberUid == request.auth.uid || isOperational(messId)
+        ));
+        allow write: if false;
+      }
+
+      match /refundRequests/{requestId} {
+        allow read: if isSuperAdmin() || (isActiveMember(messId) && (
+          resource.data.uid == request.auth.uid || isOperational(messId)
+        ));
+        allow write: if false;
+      }
+
+      match /financialAlerts/{alertId} {
+        allow read: if isOperational(messId);
+        allow write: if false;
+      }
+
+      match /reconciliations/{reconciliationId} {
+        allow read: if isOperational(messId);
+        allow write: if false;
+      }
+
+      match /handovers/{handoverId} {
+        allow read: if isOperational(messId);
+        allow write: if false;
+      }
+
+      match /auditEvents/{eventId} {
+        allow read: if isOperational(messId);
+        allow write: if false;
+      }
+
+      match /notices/{noticeId} {
+        allow read: if isActiveMember(messId) || isSuperAdmin();
+        allow write: if false;
+      }
+
+      match /duties/{dutyId} {
+        allow read: if isActiveMember(messId) || isSuperAdmin();
+        allow write: if false;
+      }
+
+      match /disputes/{disputeId} {
+        allow read: if isSuperAdmin() || (isActiveMember(messId) && (
+          resource.data.uid == request.auth.uid || isOperational(messId)
+        ));
+        allow write: if false;
+      }
+
+      match /accountBalances/{accountId} {
+        allow read: if isOperational(messId);
+        allow write: if false;
+      }
+
+      match /journals/{journalId} {
+        allow read: if isOperational(messId);
+        allow write: if false;
+      }
+
+      match /billingCycles/{cycleId} {
+        allow read: if isActiveMember(messId) || isSuperAdmin();
+        allow write: if false;
+
+        match /mealOrders/{orderId} {
+          allow read: if isSuperAdmin() || (isActiveMember(messId) && (
+            resource.data.uid == request.auth.uid || isCookOrOperational(messId)
+          ));
+          allow write: if false;
+        }
+
+        match /guestOrders/{orderId} {
+          allow read: if isSuperAdmin() || (isActiveMember(messId) && (
+            resource.data.uid == request.auth.uid || isCookOrOperational(messId)
+          ));
+          allow write: if false;
+        }
+
+        match /submissions/{submissionId} {
+          allow read: if isSuperAdmin() || (isActiveMember(messId) && (
+            resource.data.uid == request.auth.uid || isOperational(messId)
+          ));
+          allow write: if false;
+        }
+
+        match /bills/{billId} {
+          allow read: if isActiveMember(messId) || isSuperAdmin();
+          allow write: if false;
+        }
+
+        match /billAllocations/{allocationId} {
+          allow read: if isSuperAdmin() || (isActiveMember(messId) && (
+            resource.data.uid == request.auth.uid || isOperational(messId)
+          ));
+          allow write: if false;
+        }
+
+        match /memberStatements/{uid} {
+          allow read: if isSuperAdmin() || (isActiveMember(messId) && (
+            request.auth.uid == uid || isOperational(messId)
+          ));
+          allow write: if false;
+        }
+
+        match /financialSummary/{docId} {
+          allow read: if isOperational(messId);
+          allow write: if false;
+        }
+
+        match /fundTargetVersions/{versionId} {
+          allow read: if isActiveMember(messId) || isSuperAdmin();
+          allow write: if false;
+        }
+      }
+    }
+  }
+}

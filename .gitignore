@@ -1,0 +1,39 @@
+# OS & Editor
+.DS_Store
+*.log
+*.swp
+.idea/
+*.iml
+.vscode/
+
+# Environment & Secrets (keep .env.example committed)
+.env
+.env.local
+.env.*.local
+!.env.example
+*service-account*.json
+# Uncomment below when binding live production Firebase apps:
+# google-services.json
+# GoogleService-Info.plist
+
+# Node / Web / Firebase Backend
+**/node_modules/
+messmanager_admin/dist/
+messmanager_backend/functions/lib/
+*.tsbuildinfo
+**/.firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+pubsub-debug.log*
+database-debug.log*
+storage-debug.log*
+
+# Flutter / Dart
+messmanager_flutter/build/
+messmanager_flutter/.dart_tool/
+messmanager_flutter/coverage/
+messmanager_flutter/.flutter-plugins
+messmanager_flutter/.flutter-plugins-dependencies
+messmanager_flutter/.widget_preview/
+messmanager_flutter/ios/Flutter/.last_build_id

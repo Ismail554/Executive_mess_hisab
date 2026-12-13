@@ -1,0 +1,31 @@
+name: Bug Report
+description: Report a bug in Executive Mess Hisab (Backend, Admin Web, or Flutter App)
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Component
+      options:
+        - messmanager_backend (Cloud Functions / Rules)
+        - messmanager_admin (Super Admin Web Console)
+        - messmanager_flutter (Mobile App)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and expected V4 behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start Firebase emulators & seed...
+        2. Navigate to...
+    validations:
+      required: true

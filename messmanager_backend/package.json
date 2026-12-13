@@ -1,0 +1,14 @@
+{
+  "name": "executive-mess-hisab-backend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix functions run build",
+    "test": "npm --prefix functions test",
+    "emulators": "firebase emulators:start",
+    "seed": "npm --prefix functions run seed"
+  },
+  "devDependencies": {
+    "firebase-tools": "^14.2.0"
+  }
+}
